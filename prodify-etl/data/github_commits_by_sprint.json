@@ -1,0 +1,2290 @@
+{
+  "description": "GitHub commit and code-change activity per sprint (Sprints 22-24), per repository and per author.",
+  "team_repos": {
+    "InsightHub": [
+      "integration-gateway",
+      "task-scheduler",
+      "customer-portal",
+      "feedback-service",
+      "insight-engine"
+    ],
+    "QuickLedger": [
+      "mobile-app"
+    ],
+    "MosaicHub": [
+      "admin-console"
+    ]
+  },
+  "sprints": [
+    {
+      "sprint": "Sprint 22",
+      "start_date": "2026-11-18",
+      "end_date": "2026-12-01",
+      "total_commits": 66,
+      "lines_added": 211888,
+      "lines_deleted": 30877,
+      "by_repo": [
+        {
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 8,
+          "additions": 68008,
+          "deletions": 69
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 45405,
+          "deletions": 4156
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 13,
+          "additions": 43561,
+          "deletions": 17022
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/order-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 16954,
+          "deletions": 1663
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 4,
+          "additions": 13125,
+          "deletions": 1758
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/identity-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 4,
+          "additions": 11254,
+          "deletions": 572
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/pricing-engine",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 3934,
+          "deletions": 1544
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 7,
+          "additions": 3658,
+          "deletions": 3181
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/billing-api",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 2620,
+          "deletions": 163
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 1633,
+          "deletions": 10
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 21,
+          "additions": 1598,
+          "deletions": 227
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/chatbot-core",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 130,
+          "deletions": 16
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/customer-portal",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 8,
+          "deletions": 496
+        }
+      ],
+      "by_author": [
+        {
+          "author": "Anvi-brooks",
+          "commits": 3,
+          "additions": 56274,
+          "deletions": 33
+        },
+        {
+          "author": "Krish-narang",
+          "commits": 8,
+          "additions": 45652,
+          "deletions": 4249
+        },
+        {
+          "author": "Mason-collins",
+          "commits": 4,
+          "additions": 28304,
+          "deletions": 10215
+        },
+        {
+          "author": "Atharv-lal",
+          "commits": 3,
+          "additions": 19574,
+          "deletions": 1826
+        },
+        {
+          "author": "Anvi-mathur",
+          "commits": 4,
+          "additions": 13125,
+          "deletions": 1758
+        },
+        {
+          "author": "Siya-mathur",
+          "commits": 5,
+          "additions": 11384,
+          "deletions": 588
+        },
+        {
+          "author": "Lucas-ellis",
+          "commits": 4,
+          "additions": 9911,
+          "deletions": 36
+        },
+        {
+          "author": "Neil-tandon",
+          "commits": 2,
+          "additions": 8851,
+          "deletions": 3227
+        },
+        {
+          "author": "Neil-hughes",
+          "commits": 5,
+          "additions": 5541,
+          "deletions": 3428
+        },
+        {
+          "author": "Zara-oberoi",
+          "commits": 1,
+          "additions": 3934,
+          "deletions": 1544
+        },
+        {
+          "author": "Ishita-iyer",
+          "commits": 3,
+          "additions": 2491,
+          "deletions": 2719
+        },
+        {
+          "author": "Sophia-quinn",
+          "commits": 1,
+          "additions": 1823,
+          "deletions": 0
+        },
+        {
+          "author": "Ved-bennett",
+          "commits": 1,
+          "additions": 1633,
+          "deletions": 10
+        },
+        {
+          "author": "Kabir-chopra",
+          "commits": 15,
+          "additions": 1351,
+          "deletions": 134
+        },
+        {
+          "author": "ELla-barker",
+          "commits": 4,
+          "additions": 1167,
+          "deletions": 462
+        },
+        {
+          "author": "Om-puri",
+          "commits": 1,
+          "additions": 588,
+          "deletions": 20
+        },
+        {
+          "author": "Om-morgan",
+          "commits": 1,
+          "additions": 277,
+          "deletions": 132
+        },
+        {
+          "author": "Tanay-brooks",
+          "commits": 1,
+          "additions": 8,
+          "deletions": 496
+        }
+      ],
+      "merged_pr_activity": [
+        {
+          "day": "2026-11-24",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 232,
+          "title": "fix: Enhance CORS middleware to remove headers for disallowed origins…",
+          "author": "Kabir-chopra",
+          "additions": 15,
+          "deletions": 0
+        },
+        {
+          "day": "2026-11-24",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 231,
+          "title": "feat: Implement CORS configuration and middleware for secure API access",
+          "author": "Krish-narang",
+          "additions": 164,
+          "deletions": 65
+        },
+        {
+          "day": "2026-11-23",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 230,
+          "title": "fix: Update HttpTrigger authorization level from Anonymous to Functio…",
+          "author": "Krish-narang",
+          "additions": 16,
+          "deletions": 16
+        },
+        {
+          "day": "2026-11-20",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 229,
+          "title": "feat: Implement function proxy for Azure Function Apps and update rel…",
+          "author": "Kabir-chopra",
+          "additions": 364,
+          "deletions": 28
+        },
+        {
+          "day": "2026-11-20",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 228,
+          "title": "fix: Restore X-XSS-Protection header and set custom value per securit…",
+          "author": "Krish-narang",
+          "additions": 6,
+          "deletions": 1
+        },
+        {
+          "day": "2026-11-20",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 227,
+          "title": "fix: Update connectSrc in CSP to allow Microsoft identity platform en…",
+          "author": "Krish-narang",
+          "additions": 5,
+          "deletions": 2
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 226,
+          "title": "feat: Implement CSP violation reporting and set Reporting-Endpoints h…",
+          "author": "Krish-narang",
+          "additions": 29,
+          "deletions": 2
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 225,
+          "title": "fix: Enhance Content Security Policy by removing unsafe-eval and unsa…",
+          "author": "Krish-narang",
+          "additions": 27,
+          "deletions": 7
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 224,
+          "title": "feat: Enhance security and caching for Next.js static export with inl…",
+          "author": "Kabir-chopra",
+          "additions": 31,
+          "deletions": 7
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 223,
+          "title": "fix: Update ZIP packaging process to include 'out/' directory for Nex…",
+          "author": "Kabir-chopra",
+          "additions": 9,
+          "deletions": 17
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 222,
+          "title": "fix: Update forbidden entries regex to allow .js files in Next.js bui…",
+          "author": "Kabir-chopra",
+          "additions": 3,
+          "deletions": 2
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 221,
+          "title": "fix: Update ZIP packaging process for Next.js frontend deployment",
+          "author": "Kabir-chopra",
+          "additions": 8,
+          "deletions": 3
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 220,
+          "title": "Implement code changes to enhance functionality and improve performance",
+          "author": "Kabir-chopra",
+          "additions": 656,
+          "deletions": 27
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 219,
+          "title": "feat: Add Express server with Helmet for security headers and update …",
+          "author": "Kabir-chopra",
+          "additions": 133,
+          "deletions": 12
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 218,
+          "title": "fix: Enhance response parsing in SecureApiService to handle different…",
+          "author": "Kabir-chopra",
+          "additions": 5,
+          "deletions": 3
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 217,
+          "title": "fix: Enhance error handling in file download by adding fallback to di…",
+          "author": "Kabir-chopra",
+          "additions": 3,
+          "deletions": 1
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 216,
+          "title": "fix: Increase API timeout to accommodate large uploads and cold starts",
+          "author": "Kabir-chopra",
+          "additions": 8,
+          "deletions": 4
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 215,
+          "title": "feat: Implement secureFetch for enhanced API calls with function app …",
+          "author": "Kabir-chopra",
+          "additions": 30,
+          "deletions": 9
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 214,
+          "title": "refactor: Update secureApiService to handle FormData correctly and si…",
+          "author": "Kabir-chopra",
+          "additions": 8,
+          "deletions": 7
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 213,
+          "title": "feat: Enhance API configuration by inlining environment variables and…",
+          "author": "Kabir-chopra",
+          "additions": 48,
+          "deletions": 14
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/doc-parser",
+          "pr_number": 212,
+          "title": "feat: Add environment variables for Azure DevOps and API integrations…",
+          "author": "Kabir-chopra",
+          "additions": 30,
+          "deletions": 0
+        },
+        {
+          "day": "2026-11-24",
+          "repo": "Northwind-Digital-Engineering-AI/customer-portal",
+          "pr_number": 58,
+          "title": "Refactor: Remove email notification functionality",
+          "author": "Tanay-brooks",
+          "additions": 8,
+          "deletions": 496
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 235,
+          "title": "DEPLOYMENT-01-12-2026_1",
+          "author": "Ishita-iyer",
+          "additions": 13,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 234,
+          "title": "Prod bug fix",
+          "author": "ELla-barker",
+          "additions": 13,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 233,
+          "title": "DEPLOYMENT-01-12-2026",
+          "author": "Ishita-iyer",
+          "additions": 2367,
+          "deletions": 2665
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 231,
+          "title": "Feature/editdraft-tokentrack",
+          "author": "Ishita-iyer",
+          "additions": 111,
+          "deletions": 50
+        },
+        {
+          "day": "2026-11-27",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 230,
+          "title": "Bug fix for Save draft feaure",
+          "author": "ELla-barker",
+          "additions": 13,
+          "deletions": 2
+        },
+        {
+          "day": "2026-11-26",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 229,
+          "title": "Feature/draft edit",
+          "author": "ELla-barker",
+          "additions": 556,
+          "deletions": 49
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 228,
+          "title": "Feature/forge changes",
+          "author": "ELla-barker",
+          "additions": 585,
+          "deletions": 407
+        },
+        {
+          "day": "2026-11-27",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 219,
+          "title": "Feat/kb skill update",
+          "author": "Lucas-ellis",
+          "additions": 8791,
+          "deletions": 34
+        },
+        {
+          "day": "2026-11-25",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 216,
+          "title": "feat: add copy-folder check to copilot-automation-readiness-analyzer",
+          "author": "Lucas-ellis",
+          "additions": 9,
+          "deletions": 2
+        },
+        {
+          "day": "2026-11-25",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 215,
+          "title": "feat: add copilot-automation-readiness-analyzer skill",
+          "author": "Lucas-ellis",
+          "additions": 319,
+          "deletions": 0
+        },
+        {
+          "day": "2026-11-22",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 213,
+          "title": "Add category and domain fields to assertion-analyser skill card",
+          "author": "Anvi-brooks",
+          "additions": 3,
+          "deletions": 0
+        },
+        {
+          "day": "2026-11-21",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 205,
+          "title": "Feature/angular migration skills",
+          "author": "Anvi-brooks",
+          "additions": 5926,
+          "deletions": 0
+        },
+        {
+          "day": "2026-11-21",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 196,
+          "title": "New web audit pipeline skills",
+          "author": "Sophia-quinn",
+          "additions": 1823,
+          "deletions": 0
+        },
+        {
+          "day": "2026-11-20",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 212,
+          "title": "merge from Develop to release branch",
+          "author": "Anvi-brooks",
+          "additions": 50345,
+          "deletions": 33
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 211,
+          "title": "Add skilletweave-deck-updater skill and deck template",
+          "author": "Lucas-ellis",
+          "additions": 792,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 499,
+          "title": "Qa pipeline test",
+          "author": "Mason-collins",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 498,
+          "title": "Enhance multi-tech support, HTML rendering, and UX improvements",
+          "author": "Neil-tandon",
+          "additions": 7482,
+          "deletions": 3222
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 497,
+          "title": "Qa pipeline",
+          "author": "Mason-collins",
+          "additions": 158,
+          "deletions": 34
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 495,
+          "title": "Skeleton ux updated",
+          "author": "Neil-hughes",
+          "additions": 2174,
+          "deletions": 2081
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 492,
+          "title": "mcp server addition of new tools for project insights",
+          "author": "Om-puri",
+          "additions": 588,
+          "deletions": 20
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 493,
+          "title": "updated the UX of navigator page",
+          "author": "Neil-hughes",
+          "additions": 1833,
+          "deletions": 906
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 494,
+          "title": "Enhance multi-tech support, HTML rendering, and UX improvements",
+          "author": "Neil-tandon",
+          "additions": 1369,
+          "deletions": 5
+        },
+        {
+          "day": "2026-11-27",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 491,
+          "title": "Feature workspace dashboard metric download",
+          "author": "Neil-hughes",
+          "additions": 1267,
+          "deletions": 228
+        },
+        {
+          "day": "2026-11-27",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 489,
+          "title": "Pipeline fixes",
+          "author": "Om-morgan",
+          "additions": 277,
+          "deletions": 132
+        },
+        {
+          "day": "2026-11-26",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 490,
+          "title": "fixed minor-enhancement-17405",
+          "author": "Neil-hughes",
+          "additions": 266,
+          "deletions": 212
+        },
+        {
+          "day": "2026-11-26",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 485,
+          "title": "fixed delab single pdf url",
+          "author": "Neil-hughes",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "day": "2026-11-20",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 484,
+          "title": "Delab init",
+          "author": "Mason-collins",
+          "additions": 27362,
+          "deletions": 9034
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 483,
+          "title": "latest",
+          "author": "Mason-collins",
+          "additions": 782,
+          "deletions": 1145
+        },
+        {
+          "day": "2026-11-30",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 13,
+          "title": "Enhance target framework support across generators",
+          "author": "Krish-narang",
+          "additions": 455,
+          "deletions": 163
+        },
+        {
+          "day": "2026-11-26",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 12,
+          "title": "Dev",
+          "author": "Krish-narang",
+          "additions": 44950,
+          "deletions": 3993
+        },
+        {
+          "day": "2026-11-30",
+          "repo": "Northwind-Digital-Engineering-AI/chatbot-core",
+          "pr_number": 71,
+          "title": "Integrate AWS Secrets Manager for RabbitMQ and Langfuse credentials",
+          "author": "Siya-mathur",
+          "additions": 130,
+          "deletions": 16
+        },
+        {
+          "day": "2026-11-30",
+          "repo": "Northwind-Digital-Engineering-AI/identity-service",
+          "pr_number": 21,
+          "title": "Harden security headers and load configurations from Secrets Manager",
+          "author": "Siya-mathur",
+          "additions": 570,
+          "deletions": 20
+        },
+        {
+          "day": "2026-11-24",
+          "repo": "Northwind-Digital-Engineering-AI/identity-service",
+          "pr_number": 20,
+          "title": "Refactor bot key refresh and enhance security documentation",
+          "author": "Siya-mathur",
+          "additions": 22,
+          "deletions": 15
+        },
+        {
+          "day": "2026-11-23",
+          "repo": "Northwind-Digital-Engineering-AI/identity-service",
+          "pr_number": 19,
+          "title": "Refactor to resolve SonarQube findings in multiple modules",
+          "author": "Siya-mathur",
+          "additions": 92,
+          "deletions": 56
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/identity-service",
+          "pr_number": 18,
+          "title": "Implement Jira authentication, story authorization, and API rate limiting",
+          "author": "Siya-mathur",
+          "additions": 10570,
+          "deletions": 481
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/pricing-engine",
+          "pr_number": 18,
+          "title": "docs: archive finished plans and update the docs to match the code",
+          "author": "Zara-oberoi",
+          "additions": 3934,
+          "deletions": 1544
+        },
+        {
+          "day": "2026-12-01",
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "pr_number": 8,
+          "title": "Feature/postgre sql",
+          "author": "Anvi-mathur",
+          "additions": 566,
+          "deletions": 63
+        },
+        {
+          "day": "2026-11-27",
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "pr_number": 7,
+          "title": "PostgreSQL Schema Modernization Feature",
+          "author": "Anvi-mathur",
+          "additions": 1544,
+          "deletions": 568
+        },
+        {
+          "day": "2026-11-23",
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "pr_number": 6,
+          "title": "Feature/postgre sql",
+          "author": "Anvi-mathur",
+          "additions": 4561,
+          "deletions": 776
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "pr_number": 5,
+          "title": "Feature/managed instance",
+          "author": "Anvi-mathur",
+          "additions": 6454,
+          "deletions": 351
+        },
+        {
+          "day": "2026-11-18",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 7,
+          "title": "feat: added logic to save user preferences in database",
+          "author": "Ved-bennett",
+          "additions": 1633,
+          "deletions": 10
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/billing-api",
+          "pr_number": 10,
+          "title": "Test cases leadership&associate frontend",
+          "author": "Atharv-lal",
+          "additions": 2620,
+          "deletions": 163
+        },
+        {
+          "day": "2026-11-24",
+          "repo": "Northwind-Digital-Engineering-AI/order-service",
+          "pr_number": 9,
+          "title": "Test cases backend leadership",
+          "author": "Atharv-lal",
+          "additions": 14853,
+          "deletions": 564
+        },
+        {
+          "day": "2026-11-19",
+          "repo": "Northwind-Digital-Engineering-AI/order-service",
+          "pr_number": 8,
+          "title": "Optimize API database calls and consolidate backend tests",
+          "author": "Atharv-lal",
+          "additions": 2101,
+          "deletions": 1099
+        }
+      ]
+    },
+    {
+      "sprint": "Sprint 23",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-15",
+      "total_commits": 71,
+      "lines_added": 2613891,
+      "lines_deleted": 32899,
+      "by_repo": [
+        {
+          "repo": "Northwind-Digital-Engineering-AI/onboarding-web",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 2412500,
+          "deletions": 0
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 7,
+          "additions": 69679,
+          "deletions": 9073
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 12,
+          "additions": 49888,
+          "deletions": 455
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 21662,
+          "deletions": 542
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 21,
+          "additions": 15710,
+          "deletions": 8932
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/catalog-api",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 12642,
+          "deletions": 854
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 3,
+          "additions": 10200,
+          "deletions": 232
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 6,
+          "additions": 7927,
+          "deletions": 2709
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 6,
+          "additions": 6196,
+          "deletions": 4185
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 7,
+          "additions": 3789,
+          "deletions": 5786
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 2821,
+          "deletions": 91
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 877,
+          "deletions": 40
+        }
+      ],
+      "by_author": [
+        {
+          "author": "Noah-malhotra",
+          "commits": 2,
+          "additions": 2412500,
+          "deletions": 0
+        },
+        {
+          "author": "Pari-chawla",
+          "commits": 3,
+          "additions": 53658,
+          "deletions": 6374
+        },
+        {
+          "author": "Ishita-iyer",
+          "commits": 8,
+          "additions": 46492,
+          "deletions": 343
+        },
+        {
+          "author": "Kabir-chopra",
+          "commits": 2,
+          "additions": 15807,
+          "deletions": 2634
+        },
+        {
+          "author": "Anvi-brooks",
+          "commits": 1,
+          "additions": 14707,
+          "deletions": 271
+        },
+        {
+          "author": "Ved-bennett",
+          "commits": 4,
+          "additions": 12955,
+          "deletions": 323
+        },
+        {
+          "author": "Zara-oberoi",
+          "commits": 2,
+          "additions": 12642,
+          "deletions": 854
+        },
+        {
+          "author": "Neil-tandon",
+          "commits": 7,
+          "additions": 11802,
+          "deletions": 8191
+        },
+        {
+          "author": "Olivia-kapoor",
+          "commits": 6,
+          "additions": 8565,
+          "deletions": 5968
+        },
+        {
+          "author": "Nora-pillai",
+          "commits": 1,
+          "additions": 6955,
+          "deletions": 271
+        },
+        {
+          "author": "Atharv-lal",
+          "commits": 6,
+          "additions": 5558,
+          "deletions": 926
+        },
+        {
+          "author": "ELla-barker",
+          "commits": 4,
+          "additions": 3396,
+          "deletions": 112
+        },
+        {
+          "author": "Sophia-fleming",
+          "commits": 4,
+          "additions": 3118,
+          "deletions": 5729
+        },
+        {
+          "author": "Om-morgan",
+          "commits": 1,
+          "additions": 1695,
+          "deletions": 154
+        },
+        {
+          "author": "Neil-hughes",
+          "commits": 7,
+          "additions": 1608,
+          "deletions": 237
+        },
+        {
+          "author": "Anvi-mathur",
+          "commits": 1,
+          "additions": 877,
+          "deletions": 40
+        },
+        {
+          "author": "Dhruv-nair",
+          "commits": 3,
+          "additions": 671,
+          "deletions": 57
+        },
+        {
+          "author": "Mason-collins",
+          "commits": 5,
+          "additions": 444,
+          "deletions": 345
+        },
+        {
+          "author": "Krish-narang",
+          "commits": 2,
+          "additions": 214,
+          "deletions": 65
+        },
+        {
+          "author": "Om-puri",
+          "commits": 1,
+          "additions": 161,
+          "deletions": 5
+        },
+        {
+          "author": "Ananya-kulkarni",
+          "commits": 1,
+          "additions": 66,
+          "deletions": 0
+        }
+      ],
+      "merged_pr_activity": [
+        {
+          "day": "2026-12-15",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 247,
+          "title": "FDE changes",
+          "author": "ELla-barker",
+          "additions": 4,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-15",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 246,
+          "title": "FDE Template changes",
+          "author": "ELla-barker",
+          "additions": 18,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 245,
+          "title": "Dev fde",
+          "author": "ELla-barker",
+          "additions": 3302,
+          "deletions": 87
+        },
+        {
+          "day": "2026-12-08",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 244,
+          "title": "DEPLOYMENT-08-12-2026",
+          "author": "Ishita-iyer",
+          "additions": 188,
+          "deletions": 123
+        },
+        {
+          "day": "2026-12-08",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 243,
+          "title": "psid instead of email",
+          "author": "Ishita-iyer",
+          "additions": 188,
+          "deletions": 123
+        },
+        {
+          "day": "2026-12-05",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 242,
+          "title": "DEPLOYMENT-05-12-2026",
+          "author": "Ishita-iyer",
+          "additions": 22642,
+          "deletions": 35
+        },
+        {
+          "day": "2026-12-05",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 241,
+          "title": "Dashboard label changes",
+          "author": "ELla-barker",
+          "additions": 72,
+          "deletions": 17
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 239,
+          "title": "Add automated tests for client, server, job, jd_job and reportjob",
+          "author": "Ishita-iyer",
+          "additions": 22570,
+          "deletions": 18
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 240,
+          "title": "DEPLOYMENT_03-12-2026",
+          "author": "Ishita-iyer",
+          "additions": 452,
+          "deletions": 22
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 238,
+          "title": "cviq-echolabs-notice",
+          "author": "Ishita-iyer",
+          "additions": 431,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 237,
+          "title": "fix/rhid-validation",
+          "author": "Ishita-iyer",
+          "additions": 13,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 236,
+          "title": "fixed /admin/cost MI",
+          "author": "Ishita-iyer",
+          "additions": 8,
+          "deletions": 22
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 221,
+          "title": "Develop",
+          "author": "Anvi-brooks",
+          "additions": 14707,
+          "deletions": 271
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 220,
+          "title": "Updated existing skill and created new skill synthetic test data generator",
+          "author": "Nora-pillai",
+          "additions": 6955,
+          "deletions": 271
+        },
+        {
+          "day": "2026-12-15",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 511,
+          "title": "Harness sca quickledger fixes",
+          "author": "Mason-collins",
+          "additions": 114,
+          "deletions": 114
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 525,
+          "title": "ask quickledger agent context integration",
+          "author": "Om-puri",
+          "additions": 161,
+          "deletions": 5
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 523,
+          "title": "pii-integration completed",
+          "author": "Neil-hughes",
+          "additions": 19,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 522,
+          "title": "Fix documentation regeneration issues and enhance manifest tests",
+          "author": "Neil-tandon",
+          "additions": 1825,
+          "deletions": 251
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 519,
+          "title": "Documentation regen fixes",
+          "author": "Om-morgan",
+          "additions": 1695,
+          "deletions": 154
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 521,
+          "title": "fixed minor-enhancement and bug issue",
+          "author": "Neil-hughes",
+          "additions": 130,
+          "deletions": 97
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 518,
+          "title": "added PII-Sanitization-feature-in-application",
+          "author": "Neil-hughes",
+          "additions": 995,
+          "deletions": 21
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 517,
+          "title": "Add deployment notifications and apply Lambda memory tuning",
+          "author": "Neil-tandon",
+          "additions": 284,
+          "deletions": 202
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 516,
+          "title": "Notify testing team after QA environment deployment",
+          "author": "Mason-collins",
+          "additions": 46,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 515,
+          "title": "Added env variables in cfn and updated dev pipeline",
+          "author": "Mason-collins",
+          "additions": 43,
+          "deletions": 26
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 513,
+          "title": "added pdf-fix-in navigator (#512)",
+          "author": "Neil-hughes",
+          "additions": 172,
+          "deletions": 49
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 512,
+          "title": "added pdf-fix-in navigator",
+          "author": "Neil-hughes",
+          "additions": 172,
+          "deletions": 49
+        },
+        {
+          "day": "2026-12-08",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 509,
+          "title": "Fix graph issue and update loader and workspace label",
+          "author": "Neil-tandon",
+          "additions": 120,
+          "deletions": 17
+        },
+        {
+          "day": "2026-12-07",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 506,
+          "title": "Implement immediate return for no findings",
+          "author": "Neil-tandon",
+          "additions": 16,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-07",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 508,
+          "title": "fixed cpp graph issue",
+          "author": "Neil-hughes",
+          "additions": 43,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 505,
+          "title": "added loader fix and updated workspace label",
+          "author": "Neil-hughes",
+          "additions": 77,
+          "deletions": 13
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 504,
+          "title": "Apply AWS Lambda Power Tuning memory recommendations across environments",
+          "author": "Mason-collins",
+          "additions": 238,
+          "deletions": 202
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 503,
+          "title": "Add PII detection lambda function and tests",
+          "author": "Neil-tandon",
+          "additions": 1596,
+          "deletions": 1
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 502,
+          "title": "Enhance SonarCloud integration and optimize Navigator pipeline",
+          "author": "Neil-tandon",
+          "additions": 3982,
+          "deletions": 3860
+        },
+        {
+          "day": "2026-12-02",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 501,
+          "title": "Fix ingest issues, optimize classifier, and enhance Navigator cleanup",
+          "author": "Neil-tandon",
+          "additions": 3979,
+          "deletions": 3857
+        },
+        {
+          "day": "2026-12-02",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 500,
+          "title": "Sonar cloud enterprise",
+          "author": "Mason-collins",
+          "additions": 3,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 20,
+          "title": "fixing localhost bug",
+          "author": "Krish-narang",
+          "additions": 36,
+          "deletions": 35
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 19,
+          "title": "Bug Solve :",
+          "author": "Krish-narang",
+          "additions": 178,
+          "deletions": 30
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 18,
+          "title": "Implement fidelity gate for measuring preservation and repairing lega…",
+          "author": "Kabir-chopra",
+          "additions": 675,
+          "deletions": 65
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 16,
+          "title": "Dev",
+          "author": "Pari-chawla",
+          "additions": 53051,
+          "deletions": 5863
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 17,
+          "title": "Feat enhancement",
+          "author": "Kabir-chopra",
+          "additions": 15132,
+          "deletions": 2569
+        },
+        {
+          "day": "2026-12-02",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 15,
+          "title": "Dev",
+          "author": "Pari-chawla",
+          "additions": 5,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-02",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 14,
+          "title": "feat: nuitka binary compilation and upload",
+          "author": "Pari-chawla",
+          "additions": 602,
+          "deletions": 507
+        },
+        {
+          "day": "2026-12-09",
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "pr_number": 7,
+          "title": "feature: implemented 6 new metrics",
+          "author": "Ved-bennett",
+          "additions": 1032,
+          "deletions": 45
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "pr_number": 6,
+          "title": "feat: implemented-new-11-metrics-on-UI",
+          "author": "Ved-bennett",
+          "additions": 1789,
+          "deletions": 46
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 8,
+          "title": "feat: enhance WelcomeDecor and WelcomePage with additional KnowledgeG…",
+          "author": "Dhruv-nair",
+          "additions": 18,
+          "deletions": 1
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 7,
+          "title": "Enhance validation workflow and improve UI/UX across components",
+          "author": "Sophia-fleming",
+          "additions": 2093,
+          "deletions": 235
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 6,
+          "title": "Dev akash1",
+          "author": "Dhruv-nair",
+          "additions": 627,
+          "deletions": 55
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 4,
+          "title": "feat: add diagram streaming API and integrate draw.io plugin function…",
+          "author": "Sophia-fleming",
+          "additions": 395,
+          "deletions": 44
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 3,
+          "title": "Add ADO reuse validation workflow",
+          "author": "Sophia-fleming",
+          "additions": 315,
+          "deletions": 2725
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 2,
+          "title": "Add ADO reuse validation workflow",
+          "author": "Sophia-fleming",
+          "additions": 315,
+          "deletions": 2725
+        },
+        {
+          "day": "2026-12-08",
+          "repo": "Northwind-Digital-Engineering-AI/content-studio",
+          "pr_number": 1,
+          "title": "feat: update requirements and add .gitignore for frontend",
+          "author": "Dhruv-nair",
+          "additions": 26,
+          "deletions": 1
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/search-service",
+          "pr_number": 9,
+          "title": "Feature/sql server 2022",
+          "author": "Anvi-mathur",
+          "additions": 877,
+          "deletions": 40
+        },
+        {
+          "day": "2026-12-15",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 11,
+          "title": "Enhance CI workflow for Python Azure deployment",
+          "author": "Ananya-kulkarni",
+          "additions": 66,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-09",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 9,
+          "title": "Feature/sprint 23 metrics",
+          "author": "Ved-bennett",
+          "additions": 3005,
+          "deletions": 82
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 8,
+          "title": "Implemented new 11 metrics",
+          "author": "Ved-bennett",
+          "additions": 7129,
+          "deletions": 150
+        },
+        {
+          "day": "2026-12-15",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 8,
+          "title": "Redesign evaluator home screen and evaluation screen  to match AI1000 Dashboard ",
+          "author": "Olivia-kapoor",
+          "additions": 1059,
+          "deletions": 1811
+        },
+        {
+          "day": "2026-12-14",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 6,
+          "title": "fix: Display capstone evaluation scores in leadership dashboard",
+          "author": "Olivia-kapoor",
+          "additions": 2,
+          "deletions": 1
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 5,
+          "title": "feat(capstone): add evaluator capstone evaluation UI with associates list, searc",
+          "author": "Olivia-kapoor",
+          "additions": 3157,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-08",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 4,
+          "title": "Improve contribution evidence inputs",
+          "author": "Atharv-lal",
+          "additions": 16,
+          "deletions": 10
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 3,
+          "title": "Feature leadership&associate UI changes",
+          "author": "Atharv-lal",
+          "additions": 2629,
+          "deletions": 853
+        },
+        {
+          "day": "2026-12-02",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 2,
+          "title": "commit for mentor connects in leadership page",
+          "author": "Olivia-kapoor",
+          "additions": 1064,
+          "deletions": 34
+        },
+        {
+          "day": "2026-12-10",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 7,
+          "title": "feat(capstone): add evaluator capstone evaluation APIs with 58 tests (~95% cover",
+          "author": "Olivia-kapoor",
+          "additions": 1462,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-09",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 6,
+          "title": "Feature backend leadership&associate",
+          "author": "Atharv-lal",
+          "additions": 394,
+          "deletions": 6
+        },
+        {
+          "day": "2026-12-08",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 5,
+          "title": "Add associate contribution and evidence notifications",
+          "author": "Atharv-lal",
+          "additions": 370,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-04",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 4,
+          "title": "Add Graph mail service and testing guide",
+          "author": "Atharv-lal",
+          "additions": 541,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-03",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 3,
+          "title": "Feature backend leadership&associate",
+          "author": "Atharv-lal",
+          "additions": 1608,
+          "deletions": 53
+        },
+        {
+          "day": "2026-12-02",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 2,
+          "title": "commit backend mentor connects",
+          "author": "Olivia-kapoor",
+          "additions": 1821,
+          "deletions": 4119
+        },
+        {
+          "day": "2026-12-15",
+          "repo": "Northwind-Digital-Engineering-AI/catalog-api",
+          "pr_number": 2,
+          "title": "Feature/discovery",
+          "author": "Zara-oberoi",
+          "additions": 11421,
+          "deletions": 105
+        },
+        {
+          "day": "2026-12-09",
+          "repo": "Northwind-Digital-Engineering-AI/catalog-api",
+          "pr_number": 1,
+          "title": "Remove cbm code index",
+          "author": "Zara-oberoi",
+          "additions": 1221,
+          "deletions": 749
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/onboarding-web",
+          "pr_number": 2,
+          "title": "Feature/GitHub canvas",
+          "author": "Noah-malhotra",
+          "additions": 2396926,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-11",
+          "repo": "Northwind-Digital-Engineering-AI/onboarding-web",
+          "pr_number": 1,
+          "title": "skillet weave Claude mode",
+          "author": "Noah-malhotra",
+          "additions": 15574,
+          "deletions": 0
+        }
+      ]
+    },
+    {
+      "sprint": "Sprint 24",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-29",
+      "total_commits": 48,
+      "lines_added": 60151,
+      "lines_deleted": 9376,
+      "by_repo": [
+        {
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 17,
+          "additions": 28682,
+          "deletions": 7924
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 7,
+          "additions": 11967,
+          "deletions": 395
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 5406,
+          "deletions": 146
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 3,
+          "additions": 5118,
+          "deletions": 45
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 9,
+          "additions": 5090,
+          "deletions": 448
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 3,
+          "additions": 2297,
+          "deletions": 290
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 3,
+          "additions": 1173,
+          "deletions": 18
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 275,
+          "deletions": 72
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/metrics-collector",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 1,
+          "additions": 126,
+          "deletions": 36
+        },
+        {
+          "repo": "Northwind-Digital-Engineering-AI/onboarding-web",
+          "org": "Northwind-Digital-Engineering-AI",
+          "commits": 2,
+          "additions": 17,
+          "deletions": 2
+        }
+      ],
+      "by_author": [
+        {
+          "author": "Mason-collins",
+          "commits": 8,
+          "additions": 16306,
+          "deletions": 7630
+        },
+        {
+          "author": "Olivia-kapoor",
+          "commits": 5,
+          "additions": 14885,
+          "deletions": 199
+        },
+        {
+          "author": "Neil-tandon",
+          "commits": 4,
+          "additions": 8845,
+          "deletions": 254
+        },
+        {
+          "author": "Nora-pillai",
+          "commits": 1,
+          "additions": 5406,
+          "deletions": 146
+        },
+        {
+          "author": "Ved-bennett",
+          "commits": 6,
+          "additions": 3470,
+          "deletions": 308
+        },
+        {
+          "author": "Kiara-sethi",
+          "commits": 3,
+          "additions": 3244,
+          "deletions": 28
+        },
+        {
+          "author": "Ishita-iyer",
+          "commits": 8,
+          "additions": 2995,
+          "deletions": 255
+        },
+        {
+          "author": "ELla-barker",
+          "commits": 2,
+          "additions": 2221,
+          "deletions": 229
+        },
+        {
+          "author": "Atharv-lal",
+          "commits": 3,
+          "additions": 1092,
+          "deletions": 142
+        },
+        {
+          "author": "Chloe-chopra",
+          "commits": 1,
+          "additions": 684,
+          "deletions": 18
+        },
+        {
+          "author": "Liam-saxena",
+          "commits": 1,
+          "additions": 424,
+          "deletions": 81
+        },
+        {
+          "author": "Neil-hughes",
+          "commits": 2,
+          "additions": 287,
+          "deletions": 12
+        },
+        {
+          "author": "Krish-narang",
+          "commits": 2,
+          "additions": 275,
+          "deletions": 72
+        },
+        {
+          "author": "Lucas-ellis",
+          "commits": 2,
+          "additions": 17,
+          "deletions": 2
+        }
+      ],
+      "merged_pr_activity": [
+        {
+          "day": "2026-12-22",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 256,
+          "title": "Dev fde",
+          "author": "ELla-barker",
+          "additions": 661,
+          "deletions": 47
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 255,
+          "title": "Feature/echolabs test files",
+          "author": "Ishita-iyer",
+          "additions": 2090,
+          "deletions": 22
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 254,
+          "title": "Dev fde",
+          "author": "Ishita-iyer",
+          "additions": 155,
+          "deletions": 22
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 253,
+          "title": "Dev fde",
+          "author": "Ishita-iyer",
+          "additions": 124,
+          "deletions": 71
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 252,
+          "title": "Dev fde",
+          "author": "Ishita-iyer",
+          "additions": 465,
+          "deletions": 91
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 251,
+          "title": "Add SonarCloud CI scan and Sonar Vortex project config",
+          "author": "Ishita-iyer",
+          "additions": 25,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 250,
+          "title": "FDE: keep outcomes when none returned; clearer no-result message",
+          "author": "Ishita-iyer",
+          "additions": 3,
+          "deletions": 2
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 249,
+          "title": "Switch Mistral OCR model from mistral-document-ai-2505 to 2512",
+          "author": "Ishita-iyer",
+          "additions": 7,
+          "deletions": 7
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/notification-service",
+          "pr_number": 248,
+          "title": "Dev fde",
+          "author": "ELla-barker",
+          "additions": 1560,
+          "deletions": 182
+        },
+        {
+          "day": "2026-12-23",
+          "repo": "Northwind-Digital-Engineering-AI/audit-service",
+          "pr_number": 224,
+          "title": "added new skill unified test reporting and remove .gitignore files",
+          "author": "Nora-pillai",
+          "additions": 5406,
+          "deletions": 146
+        },
+        {
+          "day": "2026-12-21",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 544,
+          "title": "Update dependencies and fix video playback issues",
+          "author": "Neil-tandon",
+          "additions": 203,
+          "deletions": 45
+        },
+        {
+          "day": "2026-12-21",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 543,
+          "title": "Change masking character",
+          "author": "Neil-tandon",
+          "additions": 56,
+          "deletions": 35
+        },
+        {
+          "day": "2026-12-21",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 542,
+          "title": "navigator video file play fix",
+          "author": "Neil-hughes",
+          "additions": 145,
+          "deletions": 9
+        },
+        {
+          "day": "2026-12-21",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 541,
+          "title": "Update requirements.txt to include click dependency",
+          "author": "Mason-collins",
+          "additions": 2,
+          "deletions": 1
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 538,
+          "title": "Implement PII detection, Lambda tuning, and deployment notifications",
+          "author": "Neil-tandon",
+          "additions": 7446,
+          "deletions": 171
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 537,
+          "title": "Feature/17880 parsing logic cobol dot net v2",
+          "author": "Kiara-sethi",
+          "additions": 1,
+          "deletions": 5
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 534,
+          "title": "arn fix",
+          "author": "Mason-collins",
+          "additions": 4,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 529,
+          "title": "Add RoslynProducerLayerArn and update Lambda settings",
+          "author": "Mason-collins",
+          "additions": 21,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 540,
+          "title": "Add CloudFormation templates",
+          "author": "Neil-tandon",
+          "additions": 1140,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 539,
+          "title": "cfn templates",
+          "author": "Mason-collins",
+          "additions": 1140,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 536,
+          "title": "fixed org table sorting issue and added docs package in navigator",
+          "author": "Neil-hughes",
+          "additions": 142,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 535,
+          "title": "Feature/17880 parsing logic cobol dot net v2",
+          "author": "Kiara-sethi",
+          "additions": 149,
+          "deletions": 21
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 532,
+          "title": "Delab ",
+          "author": "Mason-collins",
+          "additions": 14279,
+          "deletions": 7595
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 531,
+          "title": "Delab pipelines (#530)",
+          "author": "Mason-collins",
+          "additions": 430,
+          "deletions": 10
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 530,
+          "title": "Delab pipelines",
+          "author": "Mason-collins",
+          "additions": 430,
+          "deletions": 10
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 528,
+          "title": "Remove undefined Application tag from new non-CAST Lambdas in dev ste…",
+          "author": "Mason-collins",
+          "additions": 0,
+          "deletions": 4
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/mobile-app",
+          "pr_number": 524,
+          "title": "Feature/17880 parsing logic cobol dot net",
+          "author": "Kiara-sethi",
+          "additions": 3094,
+          "deletions": 2
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 22,
+          "title": "December bugs",
+          "author": "Krish-narang",
+          "additions": 248,
+          "deletions": 69
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/workflow-engine",
+          "pr_number": 21,
+          "title": "Feat:",
+          "author": "Krish-narang",
+          "additions": 27,
+          "deletions": 3
+        },
+        {
+          "day": "2026-12-21",
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "pr_number": 10,
+          "title": "fix: added null check for metrics",
+          "author": "Ved-bennett",
+          "additions": 17,
+          "deletions": 2
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "pr_number": 9,
+          "title": "feat: added the changes to setup CI/CD pipeline for frontend",
+          "author": "Ved-bennett",
+          "additions": 105,
+          "deletions": 1
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/reporting-api",
+          "pr_number": 8,
+          "title": "feat/label-configuration",
+          "author": "Ved-bennett",
+          "additions": 1051,
+          "deletions": 15
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 13,
+          "title": "Revert \"Enhance CI workflow for Python Azure deployment\"",
+          "author": "Ved-bennett",
+          "additions": 0,
+          "deletions": 66
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 12,
+          "title": "feat: setup CI/CD pipeline workflow",
+          "author": "Ved-bennett",
+          "additions": 111,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/data-lake-etl",
+          "pr_number": 10,
+          "title": "feat/label-configuration",
+          "author": "Ved-bennett",
+          "additions": 2186,
+          "deletions": 224
+        },
+        {
+          "day": "2026-12-23",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 16,
+          "title": "feat: improve leadership progress and rankings",
+          "author": "Atharv-lal",
+          "additions": 351,
+          "deletions": 47
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 15,
+          "title": "Role Management UI: real data, compact edit/add/delete modals, Upload…",
+          "author": "Olivia-kapoor",
+          "additions": 4903,
+          "deletions": 28
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 14,
+          "title": "FDE excel data feature realted code",
+          "author": "Chloe-chopra",
+          "additions": 684,
+          "deletions": 18
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 13,
+          "title": "Capstone: align evaluator home with associate dashboard, put evaluation screen i",
+          "author": "Olivia-kapoor",
+          "additions": 96,
+          "deletions": 147
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 12,
+          "title": "Phase2 data update",
+          "author": "Atharv-lal",
+          "additions": 603,
+          "deletions": 52
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 10,
+          "title": "test: add comprehensive test suite for Mentor component (89% coverage); comment ",
+          "author": "Olivia-kapoor",
+          "additions": 4906,
+          "deletions": 22
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/analytics-pipeline",
+          "pr_number": 11,
+          "title": "Update dependencies, enhance FDE results page with export functionalities",
+          "author": "Liam-saxena",
+          "additions": 424,
+          "deletions": 81
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 10,
+          "title": "Role Management backend: assignments, delete, add user, upload access…",
+          "author": "Olivia-kapoor",
+          "additions": 1182,
+          "deletions": 2
+        },
+        {
+          "day": "2026-12-17",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 9,
+          "title": "Update Phase 2 associate data and notifications",
+          "author": "Atharv-lal",
+          "additions": 138,
+          "deletions": 43
+        },
+        {
+          "day": "2026-12-16",
+          "repo": "Northwind-Digital-Engineering-AI/learning-hub-ui",
+          "pr_number": 8,
+          "title": "Add unit tests for mentor controller, service, and routes (>80% coverage)",
+          "author": "Olivia-kapoor",
+          "additions": 3798,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/onboarding-web",
+          "pr_number": 5,
+          "title": "Add Sompalli as a code owner",
+          "author": "Lucas-ellis",
+          "additions": 3,
+          "deletions": 2
+        },
+        {
+          "day": "2026-12-18",
+          "repo": "Northwind-Digital-Engineering-AI/onboarding-web",
+          "pr_number": 3,
+          "title": "Add CODEOWNERS so PR reviewers are requested automatically",
+          "author": "Lucas-ellis",
+          "additions": 14,
+          "deletions": 0
+        },
+        {
+          "day": "2026-12-22",
+          "repo": "Northwind-Digital-Engineering-AI/metrics-collector",
+          "pr_number": 1,
+          "title": "Add prod deploy workflow; make dev/prod deploys manual and branch-gated",
+          "author": "Ishita-iyer",
+          "additions": 126,
+          "deletions": 36
+        }
+      ]
+    }
+  ]
+}
