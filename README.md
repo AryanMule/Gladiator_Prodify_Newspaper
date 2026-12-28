@@ -97,3 +97,13 @@ python -m etl --data data --db prodify.db --as-of 2026-12-24
 python validate.py --data data --db prodify.db
 python -m pytest -q
 ```
+
+## Database schema diagram
+
+The [database schema SVG](database-schema.svg) shows the tables and foreign-key links defined in `prodify-etl/schema.sql`. It includes every column, with PK (primary key), FK (foreign key), UQ (single-column unique), and NN (not null) markers.
+
+From the workspace root, regenerate the SVG after editing the schema (requires Graphviz `dot`):
+
+```sh
+python3 generate_schema_svg.py
+```
