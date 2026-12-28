@@ -76,3 +76,24 @@ A user will eventually be able to sign in, open a newspaper tailored to their ro
 ---
 
 *This README describes the project vision for the first commit. Features, architecture details, and implementation instructions will be documented as development progresses.*
+
+## Current ETL setup and execution
+
+Use `Gladiator_Prodify_Newspaper` as the workspace root. The Python virtual environment belongs at the root (`.venv/`), while the ETL code, requirements, data, and SQLite database are in `prodify-etl/`. Use Python 3.11 or newer.
+
+From the workspace root, create the environment and install the ETL dependencies (replace `python3.12` with your installed Python 3.11+ command if needed):
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r prodify-etl/requirements.txt
+```
+
+Run the ETL, validate its database, and run the tests from the ETL directory:
+
+```sh
+cd prodify-etl
+python -m etl --data data --db prodify.db --as-of 2026-12-24
+python validate.py --data data --db prodify.db
+python -m pytest -q
+```

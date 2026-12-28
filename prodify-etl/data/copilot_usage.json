@@ -1,0 +1,2101 @@
+{
+  "description": "GitHub Copilot usage for Sprints 22-24: how much code Copilot wrote (per sprint) and which AI models were used each day.",
+  "copilot_code_contribution_by_sprint": [
+    {
+      "sprint": "Sprint 22",
+      "start_date": "2026-11-18",
+      "end_date": "2026-12-01",
+      "lines_added_total": 211888,
+      "lines_added_by_copilot": 104607,
+      "copilot_contribution_pct": 49.4
+    },
+    {
+      "sprint": "Sprint 23",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-15",
+      "lines_added_total": 2613891,
+      "lines_added_by_copilot": 57377,
+      "copilot_contribution_pct": 2.2
+    },
+    {
+      "sprint": "Sprint 24",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-29",
+      "lines_added_total": 60151,
+      "lines_added_by_copilot": 14999,
+      "copilot_contribution_pct": 24.9
+    }
+  ],
+  "models_by_sprint": {
+    "Sprint 22": {
+      "claude-fable-5": {
+        "code_generations": 33,
+        "interactions": 57
+      },
+      "claude-haiku-5.5": {
+        "code_generations": 3612,
+        "interactions": 2172
+      },
+      "claude-opus-4.8": {
+        "code_generations": 18,
+        "interactions": 29
+      },
+      "claude-opus-5.5": {
+        "code_generations": 10511,
+        "interactions": 7559
+      },
+      "claude-sonnet-5.5": {
+        "code_generations": 20467,
+        "interactions": 14827
+      },
+      "gpt-6-luna": {
+        "code_generations": 1305,
+        "interactions": 1365
+      },
+      "gpt-6.1-sol": {
+        "code_generations": 147,
+        "interactions": 276
+      },
+      "gpt-6.2-sol": {
+        "code_generations": 485,
+        "interactions": 495
+      },
+      "others": {
+        "code_generations": 6058,
+        "interactions": 3947
+      },
+      "claude-fable-5.2": {
+        "code_generations": 40,
+        "interactions": 41
+      },
+      "claude-sonnet-5": {
+        "code_generations": 324,
+        "interactions": 521
+      },
+      "gpt-6.1-terra": {
+        "code_generations": 2628,
+        "interactions": 2150
+      },
+      "claude-4.5-haiku": {
+        "code_generations": 573,
+        "interactions": 156
+      },
+      "unknown": {
+        "code_generations": 80,
+        "interactions": 22
+      },
+      "mai-code-2": {
+        "code_generations": 590,
+        "interactions": 749
+      },
+      "mai-code-2-flash": {
+        "code_generations": 1117,
+        "interactions": 281
+      },
+      "gpt-5.3-codex": {
+        "code_generations": 88,
+        "interactions": 134
+      }
+    },
+    "Sprint 23": {
+      "claude-haiku-5.5": {
+        "code_generations": 5385,
+        "interactions": 3636
+      },
+      "claude-opus-5.5": {
+        "code_generations": 13186,
+        "interactions": 8709
+      },
+      "claude-sonnet-5.5": {
+        "code_generations": 11242,
+        "interactions": 8665
+      },
+      "gpt-6-luna": {
+        "code_generations": 670,
+        "interactions": 690
+      },
+      "gpt-6.1-sol": {
+        "code_generations": 1465,
+        "interactions": 746
+      },
+      "gpt-6.1-terra": {
+        "code_generations": 3119,
+        "interactions": 2327
+      },
+      "mai-code-2": {
+        "code_generations": 1603,
+        "interactions": 476
+      },
+      "others": {
+        "code_generations": 6179,
+        "interactions": 3693
+      },
+      "claude-sonnet-5": {
+        "code_generations": 573,
+        "interactions": 459
+      },
+      "mai-code-2-flash": {
+        "code_generations": 165,
+        "interactions": 96
+      },
+      "claude-fable-5": {
+        "code_generations": 36,
+        "interactions": 54
+      },
+      "claude-fable-5.2": {
+        "code_generations": 560,
+        "interactions": 340
+      },
+      "claude-4.5-haiku": {
+        "code_generations": 1524,
+        "interactions": 341
+      },
+      "unknown": {
+        "code_generations": 764,
+        "interactions": 66
+      }
+    },
+    "Sprint 24": {
+      "claude-4.5-haiku": {
+        "code_generations": 567,
+        "interactions": 122
+      },
+      "claude-haiku-5.5": {
+        "code_generations": 574,
+        "interactions": 0
+      },
+      "claude-opus-5.5": {
+        "code_generations": 2296,
+        "interactions": 828
+      },
+      "claude-sonnet-5.5": {
+        "code_generations": 3557,
+        "interactions": 1733
+      },
+      "gpt-6.1-terra": {
+        "code_generations": 1898,
+        "interactions": 1046
+      },
+      "mai-code-2": {
+        "code_generations": 806,
+        "interactions": 0
+      },
+      "others": {
+        "code_generations": 1048,
+        "interactions": 2307
+      },
+      "gpt-6-luna": {
+        "code_generations": 1182,
+        "interactions": 111
+      },
+      "gpt-6.1-sol": {
+        "code_generations": 130,
+        "interactions": 0
+      },
+      "claude-fable-5.1": {
+        "code_generations": 86,
+        "interactions": 0
+      },
+      "gpt-5.6-sol": {
+        "code_generations": 84,
+        "interactions": 0
+      },
+      "unknown": {
+        "code_generations": 272,
+        "interactions": 60
+      },
+      "mai-code-2-flash": {
+        "code_generations": 28,
+        "interactions": 59
+      },
+      "gpt-6.3-astra": {
+        "code_generations": 26,
+        "interactions": 0
+      },
+      "claude-fable-5.2": {
+        "code_generations": 192,
+        "interactions": 0
+      },
+      "claude-sonnet-5": {
+        "code_generations": 45,
+        "interactions": 0
+      },
+      "claude-sonnet-5.6": {
+        "code_generations": 110,
+        "interactions": 0
+      }
+    }
+  },
+  "models_by_day": [
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-fable-5",
+      "code_generations": 18,
+      "interactions": 31
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 98,
+      "interactions": 202
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-4.8",
+      "code_generations": 18,
+      "interactions": 29
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 398,
+      "interactions": 468
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 982,
+      "interactions": 763
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 81,
+      "interactions": 248
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-sol",
+      "code_generations": 90,
+      "interactions": 140
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.2-sol",
+      "code_generations": 58,
+      "interactions": 98
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 701,
+      "interactions": 338
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-fable-5.2",
+      "code_generations": 40,
+      "interactions": 41
+    },
+    {
+      "date": "2026-11-18",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5",
+      "code_generations": 44,
+      "interactions": 94
+    },
+    {
+      "date": "2026-11-19",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 2562,
+      "interactions": 968
+    },
+    {
+      "date": "2026-11-19",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 545,
+      "interactions": 457
+    },
+    {
+      "date": "2026-11-19",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1428,
+      "interactions": 944
+    },
+    {
+      "date": "2026-11-19",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 717,
+      "interactions": 424
+    },
+    {
+      "date": "2026-11-19",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 82,
+      "interactions": 157
+    },
+    {
+      "date": "2026-11-19",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 618,
+      "interactions": 468
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "claude-4.5-haiku",
+      "code_generations": 282,
+      "interactions": 52
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 862,
+      "interactions": 609
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1130,
+      "interactions": 937
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 13,
+      "interactions": 163
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 19,
+      "interactions": 42
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.2-sol",
+      "code_generations": 427,
+      "interactions": 397
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 454,
+      "interactions": 380
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "unknown",
+      "code_generations": 80,
+      "interactions": 22
+    },
+    {
+      "date": "2026-11-20",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2",
+      "code_generations": 28,
+      "interactions": 30
+    },
+    {
+      "date": "2026-11-21",
+      "sprint": "Sprint 22",
+      "model": "claude-4.5-haiku",
+      "code_generations": 31,
+      "interactions": 26
+    },
+    {
+      "date": "2026-11-21",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 330,
+      "interactions": 186
+    },
+    {
+      "date": "2026-11-21",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 410,
+      "interactions": 236
+    },
+    {
+      "date": "2026-11-21",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 452,
+      "interactions": 334
+    },
+    {
+      "date": "2026-11-21",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 6,
+      "interactions": 30
+    },
+    {
+      "date": "2026-11-21",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 44,
+      "interactions": 53
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "claude-4.5-haiku",
+      "code_generations": 32,
+      "interactions": 12
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 4,
+      "interactions": 20
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 202,
+      "interactions": 126
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 108,
+      "interactions": 142
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 0,
+      "interactions": 21
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 18,
+      "interactions": 12
+    },
+    {
+      "date": "2026-11-22",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 14,
+      "interactions": 10
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 78,
+      "interactions": 132
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 916,
+      "interactions": 642
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1107,
+      "interactions": 863
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 334,
+      "interactions": 214
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 169,
+      "interactions": 239
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2",
+      "code_generations": 76,
+      "interactions": 112
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 25,
+      "interactions": 32
+    },
+    {
+      "date": "2026-11-23",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 525,
+      "interactions": 306
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 550,
+      "interactions": 468
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5",
+      "code_generations": 252,
+      "interactions": 315
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1581,
+      "interactions": 1258
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "gpt-5.3-codex",
+      "code_generations": 88,
+      "interactions": 134
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 563,
+      "interactions": 481
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2",
+      "code_generations": 90,
+      "interactions": 193
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 359,
+      "interactions": 0
+    },
+    {
+      "date": "2026-11-24",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 1163,
+      "interactions": 845
+    },
+    {
+      "date": "2026-11-25",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 396,
+      "interactions": 348
+    },
+    {
+      "date": "2026-11-25",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 914,
+      "interactions": 645
+    },
+    {
+      "date": "2026-11-25",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 943,
+      "interactions": 836
+    },
+    {
+      "date": "2026-11-25",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 952,
+      "interactions": 502
+    },
+    {
+      "date": "2026-11-25",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 429,
+      "interactions": 199
+    },
+    {
+      "date": "2026-11-25",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 1247,
+      "interactions": 611
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 30,
+      "interactions": 110
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 896,
+      "interactions": 690
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5",
+      "code_generations": 26,
+      "interactions": 108
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1056,
+      "interactions": 927
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 33,
+      "interactions": 115
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 42,
+      "interactions": 76
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2",
+      "code_generations": 16,
+      "interactions": 66
+    },
+    {
+      "date": "2026-11-26",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 299,
+      "interactions": 239
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "claude-4.5-haiku",
+      "code_generations": 136,
+      "interactions": 40
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "claude-fable-5",
+      "code_generations": 15,
+      "interactions": 26
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 386,
+      "interactions": 298
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 6322,
+      "interactions": 4371
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 87,
+      "interactions": 102
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 373,
+      "interactions": 234
+    },
+    {
+      "date": "2026-11-27",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 159,
+      "interactions": 200
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "claude-4.5-haiku",
+      "code_generations": 6,
+      "interactions": 4
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 0,
+      "interactions": 14
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 22,
+      "interactions": 22
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5",
+      "code_generations": 2,
+      "interactions": 4
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 660,
+      "interactions": 378
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 4,
+      "interactions": 6
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 122,
+      "interactions": 30
+    },
+    {
+      "date": "2026-11-28",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 2,
+      "interactions": 12
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "claude-4.5-haiku",
+      "code_generations": 86,
+      "interactions": 22
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 0,
+      "interactions": 12
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1288,
+      "interactions": 798
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-sol",
+      "code_generations": 0,
+      "interactions": 18
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 46,
+      "interactions": 32
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 38,
+      "interactions": 8
+    },
+    {
+      "date": "2026-11-29",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 8,
+      "interactions": 14
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 28,
+      "interactions": 58
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 2126,
+      "interactions": 1348
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1978,
+      "interactions": 1264
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "gpt-6-luna",
+      "code_generations": 36,
+      "interactions": 72
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 285,
+      "interactions": 141
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2",
+      "code_generations": 30,
+      "interactions": 38
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2-flash",
+      "code_generations": 126,
+      "interactions": 0
+    },
+    {
+      "date": "2026-11-30",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 221,
+      "interactions": 177
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "claude-haiku-5.5",
+      "code_generations": 86,
+      "interactions": 122
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "claude-opus-5.5",
+      "code_generations": 2284,
+      "interactions": 1550
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1432,
+      "interactions": 1012
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-sol",
+      "code_generations": 57,
+      "interactions": 118
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "gpt-6.1-terra",
+      "code_generations": 91,
+      "interactions": 216
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "mai-code-2",
+      "code_generations": 350,
+      "interactions": 310
+    },
+    {
+      "date": "2026-12-01",
+      "sprint": "Sprint 22",
+      "model": "others",
+      "code_generations": 603,
+      "interactions": 294
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 56,
+      "interactions": 104
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 620,
+      "interactions": 682
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1867,
+      "interactions": 1502
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 46,
+      "interactions": 113
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-sol",
+      "code_generations": 869,
+      "interactions": 249
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 55,
+      "interactions": 118
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 7,
+      "interactions": 24
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 310,
+      "interactions": 162
+    },
+    {
+      "date": "2026-12-02",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5",
+      "code_generations": 9,
+      "interactions": 36
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 205,
+      "interactions": 204
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 1744,
+      "interactions": 1342
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1187,
+      "interactions": 1083
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 130,
+      "interactions": 283
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-sol",
+      "code_generations": 42,
+      "interactions": 129
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 32,
+      "interactions": 178
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2-flash",
+      "code_generations": 64,
+      "interactions": 82
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 460,
+      "interactions": 142
+    },
+    {
+      "date": "2026-12-03",
+      "sprint": "Sprint 23",
+      "model": "claude-fable-5",
+      "code_generations": 36,
+      "interactions": 54
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "claude-fable-5.2",
+      "code_generations": 112,
+      "interactions": 148
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 1186,
+      "interactions": 930
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 1484,
+      "interactions": 1004
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5",
+      "code_generations": 132,
+      "interactions": 193
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1206,
+      "interactions": 962
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 125,
+      "interactions": 187
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 84,
+      "interactions": 138
+    },
+    {
+      "date": "2026-12-04",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 829,
+      "interactions": 314
+    },
+    {
+      "date": "2026-12-05",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 0,
+      "interactions": 10
+    },
+    {
+      "date": "2026-12-05",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 770,
+      "interactions": 538
+    },
+    {
+      "date": "2026-12-05",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 34,
+      "interactions": 32
+    },
+    {
+      "date": "2026-12-05",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 26,
+      "interactions": 2
+    },
+    {
+      "date": "2026-12-05",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 0,
+      "interactions": 2
+    },
+    {
+      "date": "2026-12-06",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 636,
+      "interactions": 452
+    },
+    {
+      "date": "2026-12-06",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 356,
+      "interactions": 224
+    },
+    {
+      "date": "2026-12-06",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5",
+      "code_generations": 432,
+      "interactions": 230
+    },
+    {
+      "date": "2026-12-06",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 486,
+      "interactions": 260
+    },
+    {
+      "date": "2026-12-06",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 76,
+      "interactions": 200
+    },
+    {
+      "date": "2026-12-06",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 135,
+      "interactions": 75
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 1076,
+      "interactions": 682
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 1345,
+      "interactions": 892
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1000,
+      "interactions": 692
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 184,
+      "interactions": 268
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-sol",
+      "code_generations": 50,
+      "interactions": 71
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 335,
+      "interactions": 237
+    },
+    {
+      "date": "2026-12-07",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 1214,
+      "interactions": 367
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "claude-4.5-haiku",
+      "code_generations": 316,
+      "interactions": 70
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "claude-fable-5.2",
+      "code_generations": 158,
+      "interactions": 162
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 618,
+      "interactions": 688
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 2782,
+      "interactions": 1717
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 215,
+      "interactions": 415
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-sol",
+      "code_generations": 136,
+      "interactions": 125
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 1082,
+      "interactions": 624
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 1206,
+      "interactions": 383
+    },
+    {
+      "date": "2026-12-08",
+      "sprint": "Sprint 23",
+      "model": "unknown",
+      "code_generations": 270,
+      "interactions": 18
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 1282,
+      "interactions": 999
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 2157,
+      "interactions": 1618
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-sol",
+      "code_generations": 326,
+      "interactions": 116
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 338,
+      "interactions": 197
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 402,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 462,
+      "interactions": 456
+    },
+    {
+      "date": "2026-12-09",
+      "sprint": "Sprint 23",
+      "model": "unknown",
+      "code_generations": 106,
+      "interactions": 26
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "claude-4.5-haiku",
+      "code_generations": 338,
+      "interactions": 78
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 608,
+      "interactions": 378
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 1450,
+      "interactions": 929
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 659,
+      "interactions": 761
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-sol",
+      "code_generations": 42,
+      "interactions": 56
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 464,
+      "interactions": 312
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 270,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-10",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 1142,
+      "interactions": 558
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "claude-4.5-haiku",
+      "code_generations": 116,
+      "interactions": 28
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 268,
+      "interactions": 96
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 313,
+      "interactions": 160
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1153,
+      "interactions": 658
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 188,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 71,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 118,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-11",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 154,
+      "interactions": 465
+    },
+    {
+      "date": "2026-12-12",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 584,
+      "interactions": 62
+    },
+    {
+      "date": "2026-12-12",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 20,
+      "interactions": 8
+    },
+    {
+      "date": "2026-12-12",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 130,
+      "interactions": 104
+    },
+    {
+      "date": "2026-12-12",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 0,
+      "interactions": 24
+    },
+    {
+      "date": "2026-12-12",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 150,
+      "interactions": 26
+    },
+    {
+      "date": "2026-12-12",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 4,
+      "interactions": 22
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "claude-fable-5.2",
+      "code_generations": 186,
+      "interactions": 18
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "claude-haiku-5.5",
+      "code_generations": 148,
+      "interactions": 30
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 288,
+      "interactions": 58
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 158,
+      "interactions": 56
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 0,
+      "interactions": 24
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 0,
+      "interactions": 78
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2-flash",
+      "code_generations": 0,
+      "interactions": 14
+    },
+    {
+      "date": "2026-12-13",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 7,
+      "interactions": 15
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "claude-4.5-haiku",
+      "code_generations": 390,
+      "interactions": 123
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "claude-fable-5.2",
+      "code_generations": 104,
+      "interactions": 12
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 562,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 378,
+      "interactions": 206
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "gpt-6-luna",
+      "code_generations": 96,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 356,
+      "interactions": 260
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 306,
+      "interactions": 88
+    },
+    {
+      "date": "2026-12-14",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 72,
+      "interactions": 362
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "claude-4.5-haiku",
+      "code_generations": 364,
+      "interactions": 42
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "claude-opus-5.5",
+      "code_generations": 170,
+      "interactions": 156
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 612,
+      "interactions": 316
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "gpt-6.1-terra",
+      "code_generations": 261,
+      "interactions": 110
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2",
+      "code_generations": 190,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "mai-code-2-flash",
+      "code_generations": 101,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "others",
+      "code_generations": 184,
+      "interactions": 372
+    },
+    {
+      "date": "2026-12-15",
+      "sprint": "Sprint 23",
+      "model": "unknown",
+      "code_generations": 388,
+      "interactions": 22
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "claude-4.5-haiku",
+      "code_generations": 122,
+      "interactions": 48
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "claude-haiku-5.5",
+      "code_generations": 574,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 669,
+      "interactions": 265
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 1617,
+      "interactions": 454
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 450,
+      "interactions": 299
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "mai-code-2",
+      "code_generations": 462,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-16",
+      "sprint": "Sprint 24",
+      "model": "others",
+      "code_generations": 294,
+      "interactions": 568
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "claude-4.5-haiku",
+      "code_generations": 85,
+      "interactions": 26
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 666,
+      "interactions": 194
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 346,
+      "interactions": 286
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "gpt-6-luna",
+      "code_generations": 253,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-sol",
+      "code_generations": 130,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 351,
+      "interactions": 249
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "mai-code-2",
+      "code_generations": 242,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "others",
+      "code_generations": 293,
+      "interactions": 561
+    },
+    {
+      "date": "2026-12-17",
+      "sprint": "Sprint 24",
+      "model": "claude-fable-5.1",
+      "code_generations": 48,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 231,
+      "interactions": 55
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 333,
+      "interactions": 407
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "gpt-5.6-sol",
+      "code_generations": 84,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "gpt-6-luna",
+      "code_generations": 211,
+      "interactions": 44
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 150,
+      "interactions": 140
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "mai-code-2",
+      "code_generations": 102,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "others",
+      "code_generations": 129,
+      "interactions": 350
+    },
+    {
+      "date": "2026-12-18",
+      "sprint": "Sprint 24",
+      "model": "unknown",
+      "code_generations": 140,
+      "interactions": 22
+    },
+    {
+      "date": "2026-12-19",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 8,
+      "interactions": 2
+    },
+    {
+      "date": "2026-12-19",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 130,
+      "interactions": 24
+    },
+    {
+      "date": "2026-12-19",
+      "sprint": "Sprint 24",
+      "model": "gpt-6-luna",
+      "code_generations": 504,
+      "interactions": 44
+    },
+    {
+      "date": "2026-12-19",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 1,
+      "interactions": 10
+    },
+    {
+      "date": "2026-12-19",
+      "sprint": "Sprint 24",
+      "model": "mai-code-2-flash",
+      "code_generations": 0,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "claude-4.5-haiku",
+      "code_generations": 54,
+      "interactions": 16
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 38,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 103,
+      "interactions": 28
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "gpt-6-luna",
+      "code_generations": 38,
+      "interactions": 23
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 674,
+      "interactions": 46
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.3-astra",
+      "code_generations": 26,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "mai-code-2-flash",
+      "code_generations": 14,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-20",
+      "sprint": "Sprint 24",
+      "model": "others",
+      "code_generations": 10,
+      "interactions": 46
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "claude-fable-5.1",
+      "code_generations": 38,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "claude-fable-5.2",
+      "code_generations": 122,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 144,
+      "interactions": 146
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5",
+      "code_generations": 45,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 840,
+      "interactions": 342
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "gpt-6-luna",
+      "code_generations": 124,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 168,
+      "interactions": 302
+    },
+    {
+      "date": "2026-12-21",
+      "sprint": "Sprint 24",
+      "model": "others",
+      "code_generations": 96,
+      "interactions": 327
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "claude-4.5-haiku",
+      "code_generations": 306,
+      "interactions": 32
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "claude-fable-5.2",
+      "code_generations": 70,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "claude-opus-5.5",
+      "code_generations": 540,
+      "interactions": 166
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.5",
+      "code_generations": 188,
+      "interactions": 192
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "claude-sonnet-5.6",
+      "code_generations": 110,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "gpt-6.1-terra",
+      "code_generations": 104,
+      "interactions": 0
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "mai-code-2-flash",
+      "code_generations": 14,
+      "interactions": 59
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "others",
+      "code_generations": 226,
+      "interactions": 455
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "unknown",
+      "code_generations": 132,
+      "interactions": 38
+    },
+    {
+      "date": "2026-12-22",
+      "sprint": "Sprint 24",
+      "model": "gpt-6-luna",
+      "code_generations": 52,
+      "interactions": 0
+    }
+  ],
+  "data_last_day": "2026-12-22"
+}
