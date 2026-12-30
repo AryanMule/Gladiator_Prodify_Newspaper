@@ -1,1 +1,7 @@
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+config/credentials.txt
+data/processed/auth.db
+data/processed/auth.db-*
