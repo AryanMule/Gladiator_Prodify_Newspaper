@@ -23,16 +23,6 @@ export async function api(path, options = {}) {
   return response.json()
 }
 
-export async function exportHtml(query = '') {
-  const response = await fetch(`${API_ROOT}/api/v1/newspaper/export${query}`, { credentials: 'include' })
-  if (!response.ok) {
-    const error = new Error(`Export failed (${response.status})`)
-    error.status = response.status
-    throw error
-  }
-  return response.text()
-}
-
 export function queryFor(teamId, asOf) {
   const params = new URLSearchParams()
   if (teamId != null) params.set('team_id', String(teamId))

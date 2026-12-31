@@ -1,7 +1,41 @@
-import { formatMetric, formatRange } from '../../format'
+import { formatMetric, formatNumber, formatRange } from '../../format'
 
-export default function ComparisonPanel({ comparison, onClose, onEvidence }) {
-  return <section className="panel comparison-panel"><div className="section-title"><div><h2>Previous week comparison</h2>{comparison.selected && <p>{formatRange(comparison.previous.start_date, comparison.previous.end_date)} → {formatRange(comparison.selected.start_date, comparison.selected.end_date)}</p>}</div><button className="subtle-button" onClick={onClose}>Close ×</button></div>
-    {!comparison.available ? <p className="empty-chart">{comparison.reason}</p> : <div className="comparison-grid">{comparison.metrics.map(row => <div key={row.id} className="comparison-row"><strong>{row.name}</strong><button onClick={() => onEvidence(row, 'previous')} title="Inspect previous period evidence">Previous {formatMetric({ value: row.previous, unit: row.unit })} ↗</button><button onClick={() => onEvidence(row, 'selected')} title="Inspect selected period evidence">Selected {formatMetric({ value: row.current, unit: row.unit })} ↗</button><b>{row.delta > 0 ? '+' : ''}{row.delta}{row.change_unit === 'pp' ? ' pp' : row.unit === '%' ? ' pp' : row.unit || ''}{row.percent_change != null && !row.change_unit ? ` (${row.percent_change > 0 ? '+' : ''}${row.percent_change}%)` : ''}</b></div>)}</div>}
+function deltaLabel(row) {
+  const sign = row.delta > 0 ? '+' : ''
+  if (row.change_unit === 'pp') return `${sign}${formatNumber(row.delta)} pp`
+  const delta = formatMetric({ value: row.delta, unit: row.unit })
+  const percent = row.percent_change == null ? '' : ` (${row.percent_change > 0 ? '+' : ''}${row.percent_change}%)`
+  return `${sign}${delta}${percent}`
+}
+
+export default function ComparisonPanel({ comparison, onClose, onEvidence, id }) {
+  if (!comparison) return null
+  function evidenceValue(row, which) {
+    const value = formatMetric({ value: which === 'previous' ? row.previous : row.current, unit: row.unit })
+    return onEvidence
+      ? <button type="button" onClick={() => onEvidence(row, which)} aria-label={`Inspect ${which} evidence for ${row.name}: ${value}`}>{value} <span aria-hidden="true">↗</span></button>
+      : value
+  }
+  return <section id={id} className="comparison-panel">
+    <header className="issue-section-title">
+      <div><p className="eyebrow">Previous week comparison</p><h2>How the week changed</h2></div>
+      {onClose && <button type="button" className="subtle-button screen-only" onClick={onClose}>Close ×</button>}
+    </header>
+    {!comparison.available ? <p className="issue-muted">{comparison.reason}</p> : <div className="comparison-table-wrap">
+      <table className="comparison-table">
+        <thead><tr>
+          <th scope="col">Measure</th>
+          <th scope="col">{formatRange(comparison.previous.start_date, comparison.previous.end_date)}</th>
+          <th scope="col">{formatRange(comparison.selected.start_date, comparison.selected.end_date)}</th>
+          <th scope="col">Change</th>
+        </tr></thead>
+        <tbody>{comparison.metrics.map(row => <tr key={row.id}>
+          <th scope="row">{row.name}</th>
+          <td>{evidenceValue(row, 'previous')}</td>
+          <td>{evidenceValue(row, 'selected')}</td>
+          <td>{deltaLabel(row)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
   </section>
 }

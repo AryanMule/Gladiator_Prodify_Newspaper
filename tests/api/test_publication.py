@@ -1,8 +1,7 @@
-"""Publication HTML stays editorial, offline, scoped, and sourced from report results."""
+"""Retired app download and the offline sample renderer."""
 
 from copy import deepcopy
 from datetime import date
-from html.parser import HTMLParser
 import re
 import sqlite3
 from xml.etree import ElementTree
@@ -10,64 +9,10 @@ from xml.etree import ElementTree
 from src.api.newspaper import build
 from src.api.publication import metric_value, render_publication
 from src.etl.config import DATABASE
-from scripts.seed_users import AUTH_DB
 from test_api import client, headers
 
-NAMES = {"CXO": "The Executive Weekly", "PM": "The Product Weekly", "DEVOPS": "The Engineering Weekly",
-         "SM": "The Sprint Weekly", "TEAM": "The Team Weekly"}
-FORBIDDEN = ("Project_data.xlsx", "github_pull_requests.json", "source_row", "repository_id", "work_item_id",
-             "<details", "<script", "SELECT ", "Tokens_Copilot!", "github_commits_by_sprint.json")
-
-
-class Tags(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.tags = []
-    def handle_starttag(self, tag, attrs):
-        self.tags.append(tag)
-
-
-def test_export_publication_all_roles_and_editions(client):
-    assert client.get("/api/v1/newspaper/export").status_code == 401
-    for role, name in NAMES.items():
-        auth = headers(client, role)
-        team = {"team_id": 1} if role == "SM" else {}
-        for edition in ("past", "current", "next"):
-            response = client.get("/api/v1/newspaper/export", params={**team, "edition": edition, "sprint_id": 24}, headers=auth)
-            assert response.status_code == 200, (role, edition, response.text[:200])
-            content = response.text
-            assert name in content
-            assert "@media print" in content and "size:A4" in content
-            assert "<svg " in content or edition == "next"
-            assert all(term not in content for term in FORBIDDEN)
-            assert "src=\"http" not in content and "<script" not in content
-            parser = Tags(); parser.feed(content)
-            assert parser.tags.count("h1") == 1
-            assert "iframe" not in parser.tags and "details" not in parser.tags
-            if edition == "next":
-                assert "Recorded plans" in content
-                assert "What changed" not in content
-            else:
-                assert "What changed" in content or "No recorded key measures" in content
-        multi = client.get("/api/v1/newspaper/export", params=team, headers=auth)
-        assert multi.status_code == 200
-        assert multi.text.count('class="masthead"') == 3
-
-
-def test_export_team_scope_and_sparse_team(client):
-    auth = headers(client, "TEAM")
-    me = client.get("/api/v1/auth/me", headers=auth).json()
-    other = 1 if me["team_id"] != 1 else 2
-    assert client.get("/api/v1/newspaper/export", params={"team_id": other}, headers=auth).status_code == 403
-    assert me["team_name"] in client.get("/api/v1/newspaper/export?edition=current", headers=auth).text
-    with sqlite3.connect(f"file:{AUTH_DB}?mode=ro", uri=True) as db:
-        team = db.execute("SELECT username,password FROM users WHERE role='TEAM' ORDER BY user_id DESC LIMIT 1").fetchone()
-    login = client.post("/api/v1/auth/login", json={"username": team[0], "password": team[1]})
-    cookie = {"Cookie": "prodify_session=" + login.cookies["prodify_session"]}
-    sparse = client.get("/api/v1/newspaper/export?edition=past&as_of=2030-01-01", headers=cookie)
-    assert sparse.status_code == 200
-    assert "No data for this period" in sparse.text
-    assert "source_row" not in sparse.text
+def test_html_download_is_removed(client):
+    assert client.get("/api/v1/newspaper/export", headers=headers(client, "CXO")).status_code == 404
 
 
 def test_svg_and_content_escape_database_text():

@@ -1,9 +1,34 @@
 export const roleDashboardConfig = {
-  DEVOPS: { label: 'DevOps', primary: ['prs_created', 'prs_merged', 'pr_cycle', 'pr_rework', 'tokens'], weeklyCharts: ['pr_activity_comparison', 'cycle_distribution', 'size_rework', 'slowest_prs', 'tokens_daily', 'model_interactions'], sprintCharts: ['repository_activity'], icon: '◈' },
-  CXO: { label: 'CXO', primary: ['completed_count', 'completed_points', 'bugs', 'spending', 'spending_change'], weeklyCharts: ['work_types', 'daily_delivery', 'daily_spend', 'team_delivery'], sprintCharts: ['sprint_progress'], icon: '▥' },
-  PM: { label: 'Product Manager', primary: ['features', 'stories', 'bugs', 'late_features', 'upcoming_targeted'], weeklyCharts: ['work_types', 'daily_delivery', 'feature_timeliness'], sprintCharts: [], icon: '▤' },
-  SM: { label: 'Scrum Master', primary: ['completed_count', 'completed_points', 'bugs', 'delivery_by_type', 'stability_events'], weeklyCharts: ['work_types', 'daily_delivery', 'daily_prs'], sprintCharts: ['sprint_progress', 'process_adherence'], icon: '◇' },
-  TEAM: { label: 'Agile Team', primary: ['assigned_completed', 'bugs', 'stories', 'tasks', 'prs_created'], weeklyCharts: ['work_types', 'daily_delivery', 'daily_prs'], sprintCharts: ['sprint_progress'], icon: '⌘' },
+  DEVOPS: {
+    label: 'DevOps', title: 'The Engineering Weekly', desk: 'Pull request flow', cover: 'engineering',
+    primary: ['prs_created', 'prs_merged', 'pr_cycle', 'pr_rework', 'tokens'],
+    weeklyCharts: ['pr_activity_comparison', 'cycle_distribution', 'size_rework', 'slowest_prs', 'tokens_daily', 'model_interactions'],
+    sprintCharts: ['repository_activity'],
+  },
+  CXO: {
+    label: 'CXO', title: 'The Executive Weekly', desk: 'Portfolio delivery', cover: 'planning',
+    primary: ['completed_count', 'completed_points', 'bugs', 'spending', 'spending_change'],
+    weeklyCharts: ['work_types', 'daily_delivery', 'daily_spend', 'team_delivery'],
+    sprintCharts: ['sprint_progress'],
+  },
+  PM: {
+    label: 'Product Manager', title: 'The Product Weekly', desk: 'Feature delivery', cover: 'planning',
+    primary: ['features', 'stories', 'bugs', 'late_features', 'upcoming_targeted'],
+    weeklyCharts: ['work_types', 'daily_delivery', 'feature_timeliness'],
+    sprintCharts: [],
+  },
+  SM: {
+    label: 'Scrum Master', title: 'The Sprint Weekly', desk: 'Team delivery', cover: 'planning',
+    primary: ['completed_count', 'completed_points', 'bugs', 'delivery_by_type', 'stability_events'],
+    weeklyCharts: ['work_types', 'daily_delivery', 'daily_prs'],
+    sprintCharts: ['sprint_progress', 'process_adherence'],
+  },
+  TEAM: {
+    label: 'Agile Team', title: 'The Team Weekly', desk: 'Team delivery', cover: 'engineering',
+    primary: ['assigned_completed', 'bugs', 'stories', 'tasks', 'prs_created'],
+    weeklyCharts: ['work_types', 'daily_delivery', 'daily_prs'],
+    sprintCharts: ['sprint_progress'],
+  },
 }
 
 // Descriptions follow the reporting functions in src/reporting. Rates are percentage-point comparisons.

@@ -102,7 +102,6 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation. Log in 
 | `GET /api/v1/sprints/24` | Whole-sprint figures for the account's role |
 | `GET /api/v1/snapshots` | Latest applicable backlog and delivery figures |
 | `GET /api/v1/sources/{reference_id}` | Source record for a newspaper or reporting reference |
-| `GET /api/v1/newspaper/export?as_of=2026-12-24` | Downloadable HTML newspaper |
 
 The API uses rolling seven-day date rules. With `as_of=2026-12-24`, Past is Dec 11–17, Current is Dec 18–24, and Next is Dec 25–31. If `as_of` is omitted, the successful ETL load date is used. Each reported card and headline carries source references to workbook rows or JSON record keys. A date with no matching records is labeled accordingly, and the newspaper includes source freshness notices. Next-week targets include records created by the selected as-of date that were not completed by then, even if the latest extract now marks them Done or Closed. Target dates, assignments, and removal status come from the latest extract because historical versions are not available. Attention items use the latest extract's open status and appear only when `as_of` matches the extract date.
 
@@ -110,7 +109,7 @@ Agile Team accounts are restricted to their seeded team. Scrum Master must pass 
 
 ## Frontend
 
-The React and Tailwind CSS UI lives in [`frontend/`](frontend/README.md). Start the API as above, then run `npm install` and `npm run dev` from `frontend/` using Node.js 20 or newer. Open `http://localhost:5173` and sign in with a seeded demo account. The UI provides the role-scoped newspaper, source evidence, data status, and an HTML export preview.
+The React and Tailwind CSS UI lives in [`frontend/`](frontend/README.md). Start the API as above, then run `npm install` and `npm run dev` from `frontend/` using Node.js 20 or newer. Open `http://localhost:5173` and sign in with a seeded demo account. The UI provides the role-scoped newspaper, source evidence, data status, and a PDF export preview.
 
 Run the API tests with `python -m pytest -q tests/api` from the project root. The complete test command remains `python -m pytest -q tests` on Python 3.11 or newer.
 
@@ -120,8 +119,8 @@ The [schema diagram](docs/database/database-schema.svg) shows the tables and for
 
 ## Role dashboard
 
-The shared storytelling dashboard and its API contract are described in [docs/dashboard.md](docs/dashboard.md). It supports all five roles with the existing cookie authentication, a real sprint selector, weekly comparisons, source-linked charts, and paged evidence. Start the API and frontend using the commands above. The export remains an HTML file and follows the selected edition and sprint.
+The shared storytelling dashboard and its API contract are described in [docs/dashboard.md](docs/dashboard.md). It supports all five roles with the existing cookie authentication, a real sprint selector, weekly comparisons, source-linked charts, and paged evidence. Start the API and frontend using the commands above. The PDF follows the selected edition, date, team, and sprint.
 
 ## Newspaper publication export
 
-The HTML download uses a separate offline editorial template. See [docs/publication.md](docs/publication.md) for the template architecture, export parameters, print behavior, and sample publications. The Export Preview uses the same server-rendered HTML as the download, with Past, Current, Next, and All editions, an authorized Scrum Master team selector, and a Print / Save as PDF action.
+The newspaper and Export Preview share the same role-specific layout. Choose **Export PDF**, select an edition or All editions, and use **Save as PDF** in your browser’s print dialog. See [docs/publication.md](docs/publication.md) for preview and print behavior.

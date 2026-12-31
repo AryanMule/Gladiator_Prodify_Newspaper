@@ -5,7 +5,6 @@ from datetime import date
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from src.reporting.role_mapping import ROLES, SNAPSHOTS, SPRINT, WEEKLY
@@ -16,7 +15,6 @@ from .newspaper import build, snapshot_cards, sprint_cards
 from .dashboard_reporting import sprint_charts, snapshot_charts, chart_refs, attention_refs
 from .evidence import weekly_evidence, sprint_evidence, snapshot_evidence
 from .sources import source_detail
-from .publication import render_publication
 
 
 class LoginRequest(BaseModel):
@@ -251,26 +249,3 @@ async def evidence(section: str, metric_id: str, start_date: date | None = None,
 async def source(reference_id: str, user=Depends(current_user)):
     with connect() as db:
         return source_detail(db, reference_id, user)
-
-
-
-@app.get("/api/v1/newspaper/export", response_class=HTMLResponse)
-async def export(as_of: date | None = Query(None), team_id: int | None = Query(None),
-                 edition: str | None = Query(None), sprint_id: int | None = Query(None), user=Depends(current_user)):
-    if edition is not None and edition not in ("past", "current", "next"):
-        raise HTTPException(status_code=422, detail="Unknown edition")
-    paper = _paper(user, as_of, team_id, include_sources=False)
-    with connect() as db:
-        selected_team = scoped_team(db, user, team_id)
-        scope = db.execute("SELECT name FROM team WHERE team_id=?", (selected_team,)).fetchone()[0] if selected_team is not None else "All teams"
-        if sprint_id is None:
-            anchor = paper["as_of"]
-            row = db.execute("SELECT sprint_id FROM sprint WHERE start_date<=? ORDER BY CASE WHEN end_date>=? THEN 0 ELSE 1 END,start_date DESC LIMIT 1", (anchor, anchor)).fetchone()
-            sprint_id = row[0] if row else None
-        try:
-            sprint_data = {**sprint_cards(db, user["role"], sprint_id, selected_team, False), "charts": sprint_charts(db, user["role"], sprint_id, selected_team)} if sprint_id is not None else None
-        except ValueError as exc:
-            raise HTTPException(status_code=404, detail=str(exc)) from exc
-        snapshot_data = {**snapshot_cards(db, user["role"], selected_team, date.fromisoformat(extract_as_of(db)), False), "charts": snapshot_charts(db, user["role"], selected_team)}
-    return HTMLResponse(render_publication(paper, sprint_data, snapshot_data, edition, scope),
-                        headers={"Content-Disposition": "attachment; filename=prodify-newspaper.html"})

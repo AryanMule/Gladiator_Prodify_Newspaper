@@ -1,52 +1,66 @@
-import { useEffect, useRef, useState } from 'react'
-import { exportHtml, queryFor } from '../api'
+import { useRef, useState } from 'react'
+import NewspaperIssue, { editionLabels } from '../components/NewspaperIssue'
+import { IssueFilters, SprintSelect } from './NewspaperPage'
 
-export default function ExportPreviewPage({ teamId, setTeamId, teamOptions = [], role, asOf, edition, setSelectedEdition, sprintId, onAuthError }) {
-  const [html, setHtml] = useState('')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [previewEdition, setPreviewEdition] = useState(edition || 'current')
-  const frameRef = useRef(null)
+export default function ExportPreviewPage({
+  user, scope, paper, sprint, snapshots, sprints, sprintId, setSprintId,
+  asOf, setAsOf, edition, setSelectedEdition, compareOpen, setCompareOpen,
+  teamId, setTeamId, teamOptions, loading, error,
+}) {
+  const [allEditions, setAllEditions] = useState(false)
+  const [printing, setPrinting] = useState(false)
+  const [printError, setPrintError] = useState('')
+  const publication = useRef(null)
+  const editions = paper?.editions.filter(item => allEditions || item.name === edition) || []
 
-  useEffect(() => { setPreviewEdition(edition || 'current') }, [edition])
-  useEffect(() => {
-    let active = true
-    setLoading(true)
-    setError('')
-    const params = new URLSearchParams(queryFor(teamId, asOf).slice(1))
-    if (previewEdition !== 'all') params.set('edition', previewEdition)
-    if (sprintId != null) params.set('sprint_id', String(sprintId))
-    exportHtml(`?${params}`).then(result => { if (active) setHtml(result) }).catch(err => { if (active) { setError(err.message); if (err.status === 401) onAuthError() } }).finally(() => { if (active) setLoading(false) })
-    return () => { active = false }
-  }, [teamId, asOf, previewEdition, sprintId, onAuthError])
-
-  function download() {
-    const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'prodify-newspaper.html'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
-
-  function print() {
-    frameRef.current?.contentWindow?.focus()
-    frameRef.current?.contentWindow?.print()
-  }
-
-  function chooseEdition(value) {
-    setPreviewEdition(value)
-    if (value !== 'all') setSelectedEdition(value)
+  async function savePdf() {
+    if (!publication.current) return
+    setPrinting(true)
+    setPrintError('')
+    try {
+      await document.fonts.ready
+      await Promise.all(Array.from(publication.current.querySelectorAll('img'), image => image.decode()))
+      window.print()
+    } catch {
+      setPrintError('The newspaper could not load for printing. Try again.')
+    } finally {
+      setPrinting(false)
+    }
   }
 
   return <div className="publication-preview-page">
-    <div className="publication-preview-heading"><div><p className="eyebrow">Workspace / Export</p><h1>Export Preview</h1><p>Review the publication exactly as it will be downloaded. Print or save it as PDF from your browser.</p></div></div>
-    <div className="publication-preview-controls"><label>Edition <select value={previewEdition} onChange={event => chooseEdition(event.target.value)}><option value="past">Past Week</option><option value="current">Current Week</option><option value="next">Next Week</option><option value="all">All editions</option></select></label>
-      {role === 'SM' && <label>Team <select value={teamId ?? ''} onChange={event => setTeamId(Number(event.target.value))}>{teamOptions.map(team => <option value={team.team_id} key={team.team_id}>{team.name}</option>)}</select></label>}
-      <div className="publication-preview-actions"><button disabled={!html || loading} onClick={download}>↓ Download HTML</button><button disabled={!html || loading} onClick={print}>Print / Save as PDF</button></div>
+    <header className="publication-preview-heading screen-only">
+      <div><p className="eyebrow">Publication</p><h1>Export preview</h1></div>
+      <button type="button" className="export-button" onClick={savePdf}
+        disabled={loading || printing || Boolean(error) || editions.length === 0}>
+        {printing ? 'Preparing PDF…' : 'Save as PDF ↓'}
+      </button>
+    </header>
+    <div className="publication-preview-controls screen-only">
+      <label>Edition
+        <select value={allEditions ? 'all' : edition} onChange={event => {
+          const value = event.target.value
+          setAllEditions(value === 'all')
+          if (value !== 'all') setSelectedEdition(value)
+        }}>
+          {Object.entries(editionLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          <option value="all">All editions</option>
+        </select>
+      </label>
+      <IssueFilters {...{ asOf, paper, setAsOf, user, teamId, setTeamId, teamOptions }} />
+      <SprintSelect {...{ sprints, sprintId, setSprintId }} />
+      <label className="include-comparison">
+        <input type="checkbox" checked={compareOpen} onChange={event => setCompareOpen(event.target.checked)} />
+        Include week comparison
+      </label>
     </div>
-    {loading && <p role="status" className="loading-box">Preparing newspaper…</p>}
-    {error && <p role="alert" className="error-box">{error}</p>}
-    {html && !loading && <iframe ref={frameRef} title="Newspaper publication preview" sandbox="allow-same-origin allow-modals" srcDoc={html} className="publication-preview-frame" />}
+    <p className="preview-print-hint screen-only">Choose <strong>Save as PDF</strong> in your browser’s print dialog.</p>
+    {loading && <p role="status" className="loading-box screen-only">Preparing newspaper…</p>}
+    {(error || printError) && <p role="alert" className="error-box screen-only">{error || printError}</p>}
+    <div ref={publication} className="publication-issues">
+      {editions.map(item => <NewspaperIssue key={item.name} role={user.role} scope={scope} paper={paper}
+        edition={item} sprint={sprint} snapshots={snapshots} publication
+        compareOpen={compareOpen && item.name !== 'next'} />)}
+    </div>
   </div>
 }

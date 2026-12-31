@@ -46,7 +46,7 @@ def test_devops_chart_values_and_paged_evidence(client):
     assert client.get("/api/v1/evidence?" + query + "&page_size=100", headers=auth).status_code == 422
 
 
-def test_attention_and_export_scope(client):
+def test_attention_scope(client):
     team_auth = headers(client, "TEAM")
     me = client.get("/api/v1/auth/me", headers=team_auth).json()
     other = 1 if me["team_id"] != 1 else 2
@@ -57,10 +57,6 @@ def test_attention_and_export_scope(client):
         response = client.get("/api/v1/evidence", params={"section": "attention", "metric_id": group["id"], "start_date": "2026-12-18", "end_date": "2026-12-24"}, headers=team_auth)
         assert response.status_code == 200
         assert response.json()["total"] == group["count"]
-    exported = client.get("/api/v1/newspaper/export?edition=current&sprint_id=24", headers=team_auth)
-    assert exported.status_code == 200
-    assert "Sprint 24" in exported.text and "Latest snapshot" in exported.text
-    assert "Next: 2026-12-25" not in exported.text
 
 
 def test_sprint_percentage_evidence_uses_recorded_totals(client):

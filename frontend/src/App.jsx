@@ -1,11 +1,22 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, exportHtml, queryFor } from './api'
+import { api, queryFor } from './api'
 import Shell from './components/Shell'
 import EvidencePanel from './components/EvidencePanel'
 import LoginPage from './pages/LoginPage'
 import NewspaperPage from './pages/NewspaperPage'
 import DataStatusPage from './pages/DataStatusPage'
 import ExportPreviewPage from './pages/ExportPreviewPage'
+import { roleDashboardConfig } from './config/dashboard'
+
+function withoutSources(query) {
+  return `${query}${query ? '&' : '?'}include_sources=false`
+}
+
+function defaultSprint(sprints, asOf) {
+  return sprints.find(item => item.start_date <= asOf && item.end_date >= asOf)
+    ?? sprints.find(item => item.start_date <= asOf)
+    ?? sprints[0]
+}
 
 export default function App() {
   const [booting, setBooting] = useState(true)
@@ -24,10 +35,12 @@ export default function App() {
   const [selectedEdition, setSelectedEdition] = useState('current')
   const [evidence, setEvidence] = useState(null)
   const [dataLoading, setDataLoading] = useState(false)
+  const [sprintLoading, setSprintLoading] = useState(false)
   const [statusLoading, setStatusLoading] = useState(false)
   const [loginLoading, setLoginLoading] = useState(false)
   const [loginError, setLoginError] = useState('')
   const [dataError, setDataError] = useState('')
+  const [sprintError, setSprintError] = useState('')
   const [statusError, setStatusError] = useState('')
 
   const authExpired = useCallback(() => {
@@ -41,25 +54,44 @@ export default function App() {
     setEvidence(null)
     setTeamId(null)
     setTeamOptions([])
+    setDataError('')
+    setSprintError('')
+    setDataLoading(false)
+    setSprintLoading(false)
     setLoginError('Your session expired. Please sign in again.')
   }, [])
 
   useEffect(() => {
     let active = true
-    api('/auth/me').then(account => { if (active) setUser(account) }).catch(() => {}).finally(() => { if (active) setBooting(false) })
+    api('/auth/me').then(account => { if (active) setUser(account) }).catch(() => {}).finally(() => {
+      if (active) setBooting(false)
+    })
     return () => { active = false }
   }, [])
 
   useEffect(() => {
-    if (!user) return
-    if (user.role === 'SM') {
-      let active = true
-      api('/teams').then(teams => { if (active) { setTeamOptions(teams); setTeamId(teams[0]?.team_id ?? null) } }).catch(err => { if (active) setDataError(err.message) })
-      return () => { active = false }
-    }
-    setTeamOptions([])
-    setTeamId(null)
+    document.title = user ? roleDashboardConfig[user.role].title : 'Prodify Newspaper'
   }, [user])
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [page])
+
+  useEffect(() => {
+    if (user?.role !== 'SM') return
+    let active = true
+    api('/teams').then(teams => {
+      if (active) {
+        setTeamOptions(teams)
+        setTeamId(teams[0]?.team_id ?? null)
+      }
+    }).catch(err => {
+      if (!active) return
+      if (err.status === 401) authExpired()
+      else setDataError(err.message)
+    })
+    return () => { active = false }
+  }, [user, authExpired])
 
   useEffect(() => {
     if (!user || (user.role === 'SM' && teamId == null)) return
@@ -68,27 +100,51 @@ export default function App() {
     setDataError('')
     const scopedTeamId = user.role === 'SM' ? teamId : null
     const teamQuery = queryFor(scopedTeamId, '')
-    Promise.all([api(`/newspaper${queryFor(scopedTeamId, asOf)}${asOf || scopedTeamId != null ? '&' : '?'}include_sources=false`), api(`/sprints${teamQuery}`), api(`/snapshots${teamQuery}${teamQuery ? '&' : '?'}include_sources=false`)])
-      .then(([newspaper, sprintList, snapshotData]) => { if (active) { setPaper(newspaper); setSprints(sprintList.sprints); setSnapshots(snapshotData); const anchor = newspaper.as_of; const matching = sprintList.sprints.find(item => item.start_date <= anchor && item.end_date >= anchor) || sprintList.sprints.find(item => item.start_date <= anchor) || sprintList.sprints[0]; setSprintId(current => sprintList.sprints.some(item => item.sprint_id === current) ? current : matching?.sprint_id ?? null) } })
-      .catch(err => { if (active) { if (err.status === 401) authExpired(); else setDataError(err.message) } })
-      .finally(() => { if (active) setDataLoading(false) })
+    Promise.all([
+      api(`/newspaper${withoutSources(queryFor(scopedTeamId, asOf))}`),
+      api(`/sprints${teamQuery}`),
+      api(`/snapshots${withoutSources(teamQuery)}`),
+    ]).then(([newspaper, sprintList, snapshotData]) => {
+      if (!active) return
+      setPaper(newspaper)
+      setSprints(sprintList.sprints)
+      setSnapshots(snapshotData)
+      setSprintId(current => sprintList.sprints.some(item => item.sprint_id === current)
+        ? current : defaultSprint(sprintList.sprints, newspaper.as_of)?.sprint_id ?? null)
+    }).catch(err => {
+      if (!active) return
+      if (err.status === 401) authExpired()
+      else setDataError(err.message)
+    }).finally(() => { if (active) setDataLoading(false) })
     return () => { active = false }
   }, [user, teamId, asOf, authExpired])
 
   useEffect(() => {
     if (!user || sprintId == null || (user.role === 'SM' && teamId == null)) return
     let active = true
+    setSprintLoading(true)
+    setSprintError('')
     const query = queryFor(user.role === 'SM' ? teamId : null, '')
-    api(`/sprints/${sprintId}${query}${query ? '&' : '?'}include_sources=false`).then(result => { if (active) setSprint(result) }).catch(err => { if (active) setDataError(err.message) })
+    api(`/sprints/${sprintId}${withoutSources(query)}`).then(result => {
+      if (active) setSprint(result)
+    }).catch(err => {
+      if (!active) return
+      if (err.status === 401) authExpired()
+      else setSprintError(err.message)
+    }).finally(() => { if (active) setSprintLoading(false) })
     return () => { active = false }
-  }, [user, sprintId, teamId])
+  }, [user, sprintId, teamId, authExpired])
 
   useEffect(() => {
     if (!user || page !== 'status') return
     let active = true
     setStatusLoading(true)
     setStatusError('')
-    api('/data-status').then(result => { if (active) setStatus(result) }).catch(err => { if (active) { if (err.status === 401) authExpired(); else setStatusError(err.message) } }).finally(() => { if (active) setStatusLoading(false) })
+    api('/data-status').then(result => { if (active) setStatus(result) }).catch(err => {
+      if (!active) return
+      if (err.status === 401) authExpired()
+      else setStatusError(err.message)
+    }).finally(() => { if (active) setStatusLoading(false) })
     return () => { active = false }
   }, [user, page, authExpired])
 
@@ -101,36 +157,45 @@ export default function App() {
       setPage('newspaper')
       setAsOf('')
       setSelectedEdition('current')
-    } catch (err) { setLoginError(err.message) }
-    finally { setLoginLoading(false) }
+      setCompareOpen(false)
+    } catch (err) {
+      setLoginError(err.message)
+    } finally {
+      setLoginLoading(false)
+    }
   }
 
   async function logout() {
-    try { await api('/auth/logout', { method: 'POST' }) } finally { authExpired(); setLoginError('') }
-  }
-
-  async function downloadExport() {
     try {
-      const params = new URLSearchParams(queryFor(user.role === 'SM' ? teamId : null, asOf).slice(1))
-      params.set('edition', selectedEdition)
-      if (sprintId != null) params.set('sprint_id', String(sprintId))
-      const html = await exportHtml(`?${params}`)
-      const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }))
-      const link = document.createElement('a')
-      link.href = url
-      link.download = 'prodify-newspaper.html'
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
-    } catch (err) { if (err.status === 401) authExpired(); else setDataError(err.message) }
+      await api('/auth/logout', { method: 'POST' })
+      authExpired()
+      setLoginError('')
+    } catch (err) {
+      if (err.status === 401) authExpired()
+      else setDataError(err.message)
+    }
   }
 
-  if (booting) return <div className="flex min-h-screen items-center justify-center bg-[#f5f5fb] text-[#66718d]">Loading Prodify…</div>
+  if (booting) return <div className="boot-screen">Loading Prodify…</div>
   if (!user) return <LoginPage onLogin={login} error={loginError} loading={loginLoading} />
-  const selectedTeamName = user.role === 'SM' ? teamOptions.find(team => team.team_id === Number(teamId))?.name : user.team_name
-  return <Shell user={user} selectedTeamName={selectedTeamName} page={page} setPage={setPage} dataAsOf={paper?.data_as_of || status?.load?.as_of_date} onLogout={logout} editions={paper?.editions || []} selectedEdition={selectedEdition} setSelectedEdition={setSelectedEdition} compareOpen={compareOpen} setCompareOpen={setCompareOpen} onExport={downloadExport}>
-    {page === 'newspaper' && <NewspaperPage user={user} paper={paper} sprint={sprint} sprints={sprints} sprintId={sprintId} setSprintId={setSprintId} snapshots={snapshots} selectedEdition={selectedEdition} setSelectedEdition={setSelectedEdition} compareOpen={compareOpen} setCompareOpen={setCompareOpen} onEvidence={setEvidence} teamOptions={teamOptions} teamId={teamId} setTeamId={setTeamId} asOf={asOf} setAsOf={setAsOf} onExport={downloadExport} loading={dataLoading} error={dataError} />}
+
+  const teamName = user.role === 'SM' ? teamOptions.find(team => team.team_id === teamId)?.name : user.team_name
+  const scope = teamName || (user.role === 'SM' ? 'Select a team' : 'All teams')
+  const sameTeam = report => user.role !== 'SM' || report?.team_id === teamId
+  const activePaper = paper && sameTeam(paper) && paper.as_of === (asOf || paper.data_as_of) ? paper : null
+  const activeSprint = sprint?.sprint_id === sprintId && sameTeam(sprint) ? sprint : null
+  const reportError = dataError || sprintError
+  const issueLoading = !reportError && (dataLoading || !activePaper || sprintLoading || (sprintId != null && !activeSprint))
+  const reportProps = {
+    user, scope, paper: activePaper, sprint: activeSprint, snapshots: sameTeam(snapshots) ? snapshots : null,
+    sprints, sprintId, setSprintId, asOf, setAsOf, teamId, setTeamId, teamOptions,
+    setSelectedEdition, compareOpen, setCompareOpen, loading: issueLoading, error: reportError,
+  }
+
+  return <Shell page={page} setPage={setPage} user={user} scope={scope} onLogout={logout}>
+    {page === 'newspaper' && <NewspaperPage {...reportProps} selectedEdition={selectedEdition} onEvidence={setEvidence} />}
     {page === 'status' && <DataStatusPage status={status} loading={statusLoading} error={statusError} />}
-    {page === 'export' && (user.role === 'SM' && teamId == null ? <p className="text-sm text-[#66718d]">Loading teams…</p> : <ExportPreviewPage teamId={user.role === 'SM' ? teamId : null} setTeamId={setTeamId} teamOptions={teamOptions} role={user.role} asOf={asOf} edition={selectedEdition} setSelectedEdition={setSelectedEdition} sprintId={sprintId} onAuthError={authExpired} />)}
+    {page === 'export' && <ExportPreviewPage {...reportProps} edition={selectedEdition} />}
     {evidence && <EvidencePanel {...evidence} teamId={user.role === 'SM' ? teamId : null} onClose={() => setEvidence(null)} />}
   </Shell>
 }

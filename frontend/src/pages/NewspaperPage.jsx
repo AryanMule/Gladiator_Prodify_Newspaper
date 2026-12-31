@@ -1,45 +1,67 @@
-import { useState } from 'react'
-import MetricCard from '../components/MetricCard'
-import ChartCard from '../components/dashboard/ChartCard'
-import ComparisonPanel from '../components/dashboard/ComparisonPanel'
-import { roleDashboardConfig } from '../config/dashboard'
-import { cleanStory, formatDate, formatMetric, formatNumber, formatRange } from '../format'
+import NewspaperIssue from '../components/NewspaperIssue'
+import { formatDate } from '../format'
 
-const editionLabels = { past: 'Past Week', current: 'Current Week', next: 'Next Week' }
-const editionIcons = { past: '▥', current: '▣', next: '»' }
-
-export default function NewspaperPage({ user, paper, sprint, sprints, sprintId, setSprintId, snapshots, selectedEdition, setSelectedEdition, compareOpen, setCompareOpen, onEvidence, teamOptions, teamId, setTeamId, asOf, setAsOf, onExport, loading, error }) {
-  const [moreOpen, setMoreOpen] = useState(false)
-  const config = roleDashboardConfig[user.role]
-  const edition = paper?.editions?.find(item => item.name === selectedEdition) || paper?.editions?.[1]
-  const scope = user.role === 'SM' ? teamOptions.find(team => team.team_id === Number(teamId))?.name : user.team_name || 'All teams'
-  const period = formatRange(edition?.start_date, edition?.end_date)
-  const compare = Object.fromEntries((edition?.comparison?.metrics || []).map(row => [row.id, row]))
-  const primary = config.primary.map(id => edition?.metrics?.find(metric => metric.id === id)).filter(Boolean)
-  const extras = (edition?.metrics || []).filter(metric => !config.primary.includes(metric.id))
-  const openWeekly = metric => onEvidence({ metric, section: 'weekly', startDate: edition.start_date, endDate: edition.end_date, scope })
-  const openSprint = metric => onEvidence({ metric, section: 'sprint', sprintId, scope })
-  const openSnapshot = metric => onEvidence({ metric, section: 'snapshot', scope })
-  const openPoint = (point, section, chart) => {
-    if (point.source) onEvidence({ metric: { name: point.label, value: point.value, sources: [point.source] }, source: point.source, scope })
-    else onEvidence({ metric: { id: chart.id, name: `${chart.title}: ${point.label}`, value: point.value, unit: chart.unit }, section: 'chart', startDate: edition.start_date, endDate: edition.end_date, sprintId, pointLabel: point.label, scope })
-  }
+export function IssueFilters({ asOf, paper, setAsOf, user, teamId, setTeamId, teamOptions }) {
   return <>
-    <div className="page-heading"><div><h1>Your Newspaper</h1><p>{config.label} / {scope}</p></div>{user.role === 'SM' && <label className="team-select">Team <select value={teamId ?? ''} onChange={event => setTeamId(Number(event.target.value))}><option value="" disabled>Select a team</option>{teamOptions.map(team => <option key={team.team_id} value={team.team_id}>{team.name}</option>)}</select></label>}</div>
-    <div className="report-date"><label>Reporting as of <input type="date" value={asOf || paper?.as_of || ''} onChange={event => setAsOf(event.target.value)} /></label><span>Data extract: {formatDate(paper?.data_as_of)}</span></div>
-    {error && <div role="alert" className="error-box">{error}</div>}
-    {loading && <p className="loading-box" role="status">Loading newspaper…</p>}
-    {paper && <div className="dashboard-flow">
-      <section className="editions" aria-label="Weekly editions">{paper.editions.map(item => <button type="button" key={item.name} className={`edition-card ${selectedEdition === item.name ? 'selected' : ''}`} onClick={() => { setSelectedEdition(item.name); setMoreOpen(false) }} aria-pressed={selectedEdition === item.name}><span className="edition-icon" aria-hidden="true">{editionIcons[item.name]}</span><span><strong>{editionLabels[item.name]}</strong><small>{formatRange(item.start_date, item.end_date)}</small><em>{item.story?.headline || item.headline?.text}</em></span></button>)}</section>
-      {compareOpen && <ComparisonPanel comparison={edition.comparison} onClose={() => setCompareOpen(false)} onEvidence={(row, which) => { const metric = edition.metrics.find(m => m.id === row.id) || row; onEvidence({ metric: { ...metric, value: which === 'previous' ? row.previous : row.current }, section: 'weekly', startDate: which === 'previous' ? edition.comparison.previous.start_date : edition.start_date, endDate: which === 'previous' ? edition.comparison.previous.end_date : edition.end_date, scope }) }} />}
-      <section className="story-panel panel"><p className="eyebrow">{editionLabels[selectedEdition]} · {period}</p><h2>{edition.story?.headline || edition.headline?.text}</h2><p>{edition.story?.explanation}</p>{edition.notes?.length > 0 && <small>{edition.notes.join(' · ')}</small>}</section>
-      <section aria-label="Weekly metrics"><div className="section-title"><div><h2>Key measures</h2><p>Recorded values for {period}</p></div></div>{primary.length ? <div className="metric-grid">{primary.map(metric => <MetricCard key={metric.id} metric={metric} comparison={compare[metric.id]} period={period} scope={scope} onEvidence={openWeekly} />)}</div> : <p className="empty-chart panel">No measures are available for this edition.</p>}{extras.length > 0 && <div className="more-metrics"><button className="subtle-button" onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen}>{moreOpen ? 'Hide' : 'Show'} {extras.length} more measure{extras.length === 1 ? '' : 's'}</button>{moreOpen && <div className="metric-grid">{extras.map(metric => <MetricCard key={metric.id} metric={metric} period={period} scope={scope} onEvidence={openWeekly} />)}</div>}</div>}</section>
-      <section aria-label="Weekly charts"><div className="section-title"><div><h2>Visual story</h2><p>Charts use the selected weekly period.</p></div></div><div className="chart-grid">{edition.charts?.filter(chart => selectedEdition === 'next' || config.weeklyCharts.includes(chart.id)).map(chart => <ChartCard key={chart.id} chart={chart} onPoint={point => openPoint(point, 'weekly', chart)} />)}</div></section>
-      {edition.stories?.length > 0 && <section className="panel stories-panel"><h2>{selectedEdition === 'next' ? 'What is planned' : 'What happened'}</h2><div className="story-list">{edition.stories.map((item, index) => <button key={index} onClick={() => onEvidence({ metric: { name: cleanStory(item.text), sources: item.sources }, scope })}>{cleanStory(item.text)} <span aria-hidden="true">↗</span></button>)}</div></section>}
-      <section className="sprint-section"><div className="section-title"><div><h2>Sprint {sprint?.sprint_id ?? 'insights'} <span className="status-pill">{sprint?.start_date > paper?.data_as_of ? 'Planned' : sprint?.end_date > paper?.data_as_of ? 'Provisional' : 'Recorded'}</span></h2><p>{formatRange(sprint?.start_date, sprint?.end_date)} · whole-sprint values</p></div><label className="sprint-select">Sprint <select value={sprintId ?? ''} onChange={event => setSprintId(Number(event.target.value))}>{sprints.map(item => <option key={item.sprint_id} value={item.sprint_id}>{item.name || `Sprint ${item.sprint_id}`}</option>)}</select></label></div>{sprint?.metrics?.length ? <div className="metric-grid">{sprint.metrics.map(metric => <MetricCard key={metric.id} metric={metric} period={formatRange(sprint.start_date, sprint.end_date)} scope={scope} section="sprint" onEvidence={openSprint} />)}</div> : <p className="empty-chart panel">No sprint measures are available for this scope.</p>}{sprint?.charts?.length > 0 && <div className="chart-grid sprint-charts">{sprint.charts.filter(chart => config.sprintCharts.includes(chart.id)).map(chart => <ChartCard key={chart.id} chart={chart} onPoint={point => openPoint(point, 'sprint', chart)} />)}</div>}</section>
-      {snapshots?.metrics?.length > 0 && <section><div className="section-title"><div><h2>Additional insights</h2><p>Latest snapshot · {formatDate(snapshots.as_of)}</p></div></div><div className="snapshot-grid">{snapshots.metrics.map(metric => <div className="panel snapshot-card" key={metric.id}><h3>{metric.name}</h3>{metric.id === 'backlog' && Array.isArray(metric.value) ? (() => { const total = metric.value.reduce((sum, row) => sum + row.total_sp, 0); const done = metric.value.reduce((sum, row) => sum + row.completed_sp, 0); const refined = metric.value.reduce((sum, row) => sum + row.refined_sp, 0); return <><p><strong>{formatNumber(total - done)} SP</strong> remaining of {formatNumber(total)} SP</p><div className="progress-track"><span style={{ width: `${total ? 100 * done / total : 0}%` }} /></div><small>{formatNumber(done)} SP completed · {formatNumber(refined)} SP refined · {metric.value.length} team records</small></> })() : <p>{formatMetric(metric)}</p>}<button className="evidence-link" onClick={() => openSnapshot(metric)}>View source evidence ↗</button></div>)}</div>{snapshots.charts?.length > 0 && <div className="chart-grid sprint-charts">{snapshots.charts.map(chart => <ChartCard key={chart.id} chart={chart} onPoint={point => openPoint(point, 'snapshot', chart)} />)}</div>}</section>}
-      <section className="panel attention-section"><div className="section-title"><div><h2>Needs Attention</h2><p>Indicators to review, based on recorded rules.</p></div></div>{edition.attention_groups?.length ? <div className="attention-grid">{edition.attention_groups.map(item => <button key={item.id} onClick={() => onEvidence({ metric: { id: item.id, name: item.title, value: item.count, source: item.rule, detail: item.why }, section: 'attention', startDate: edition.start_date, endDate: edition.end_date, scope })}><span className="attention-icon" aria-hidden="true">!</span><span><strong>{item.count} {item.title}</strong><small>{item.severity} · {item.why}</small></span><b aria-hidden="true">›</b></button>)}</div> : <p className="empty-chart">No attention indicators for this edition.</p>}</section>
-      {paper.freshness_notices?.length > 0 && <details className="panel freshness"><summary>Source freshness notes</summary><ul>{paper.freshness_notices.map(note => <li key={note}>{note}</li>)}</ul></details>}
-    </div>}
+    {user.role === 'SM' && <label className="team-select">Team
+      <select value={teamId ?? ''} onChange={event => setTeamId(Number(event.target.value))}>
+        <option value="" disabled>Select a team</option>
+        {teamOptions.map(team => <option key={team.team_id} value={team.team_id}>{team.name}</option>)}
+      </select>
+    </label>}
+    <label className="report-date">As of
+      <input type="date" value={asOf || paper?.as_of || ''} onChange={event => setAsOf(event.target.value)} />
+    </label>
+  </>
+}
+
+export function SprintSelect({ sprints, sprintId, setSprintId }) {
+  if (!sprints.length) return null
+  return <label className="sprint-select screen-only">Sprint
+    <select value={sprintId ?? ''} onChange={event => setSprintId(Number(event.target.value))}>
+      {sprints.map(item => <option key={item.sprint_id} value={item.sprint_id}>{item.name || `Sprint ${item.sprint_id}`}</option>)}
+    </select>
+  </label>
+}
+
+export default function NewspaperPage({
+  user, scope, paper, sprint, sprints, sprintId, setSprintId, snapshots,
+  selectedEdition, setSelectedEdition, compareOpen, setCompareOpen, onEvidence,
+  teamOptions, teamId, setTeamId, asOf, setAsOf, loading, error,
+}) {
+  const edition = paper?.editions.find(item => item.name === selectedEdition)
+  const filters = <IssueFilters {...{ asOf, paper, setAsOf, user, teamId, setTeamId, teamOptions }} />
+  const sectionId = `#issue-${selectedEdition}`
+  const hasAnalysis = edition && (edition.metrics.length > 0 || edition.charts?.length > 1)
+  function toggleComparison() {
+    setCompareOpen(!compareOpen)
+    if (!compareOpen) requestAnimationFrame(() => {
+      document.getElementById(`issue-${selectedEdition}-comparison`)?.scrollIntoView()
+    })
+  }
+  const controls = <>
+    <div className="issue-toolbar screen-only">
+      <nav aria-label="Issue sections">
+        <a href={sectionId}>Front page</a>
+        {hasAnalysis && <a href={`${sectionId}-measures`}>Measures</a>}
+        <a href={`${sectionId}-sprint`}>Sprint</a>
+        {snapshots?.metrics?.length > 0 && <a href={`${sectionId}-insights`}>Insights</a>}
+      </nav>
+      <div className="issue-filters">
+        <button type="button" className="header-button" aria-expanded={compareOpen} onClick={toggleComparison}>Compare previous week</button>
+        {filters}
+      </div>
+    </div>
+    <p className="issue-dateline print-only">As of {formatDate(paper?.as_of)} · Data extract {formatDate(paper?.data_as_of)}</p>
+  </>
+  return <>
+    {!edition && <div className="issue-toolbar"><div className="issue-filters">{filters}</div></div>}
+    {error && <p role="alert" className="error-box screen-only">{error}</p>}
+    {loading && <p role="status" className="loading-box screen-only">Loading newspaper…</p>}
+    {edition && <NewspaperIssue role={user.role} scope={scope} paper={paper} edition={edition}
+      sprint={sprint} snapshots={snapshots} controls={controls}
+      sprintControl={<SprintSelect {...{ sprints, sprintId, setSprintId }} />}
+      compareOpen={compareOpen} onCloseCompare={() => setCompareOpen(false)}
+      onEdition={setSelectedEdition} onEvidence={onEvidence} />}
   </>
 }

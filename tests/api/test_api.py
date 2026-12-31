@@ -111,7 +111,7 @@ def test_team_access_and_portfolio_source_isolation(client):
     assert client.get("/api/v1/sources/invalid-reference", headers=portfolio_auth).status_code == 400
 
 
-def test_sprint_snapshots_and_export(client):
+def test_sprint_and_snapshots(client):
     auth = headers(client, "CXO")
     sprint = client.get("/api/v1/sprints/24", headers=auth)
     assert sprint.status_code == 200, sprint.text
@@ -121,11 +121,6 @@ def test_sprint_snapshots_and_export(client):
     assert snapshots.status_code == 200
     assert snapshots.json()["metrics"][0]["sources"]
     assert client.get("/api/v1/sprints/999", headers=auth).status_code == 404
-    exported = client.get("/api/v1/newspaper/export?as_of=2026-12-24", headers=auth)
-    assert exported.status_code == 200
-    assert "attachment" in exported.headers["content-disposition"]
-    assert "The Executive Weekly" in exported.text
-    assert "Project_data.xlsx" not in exported.text
 
 
 def test_values_reconcile_with_the_reporting_database(client):

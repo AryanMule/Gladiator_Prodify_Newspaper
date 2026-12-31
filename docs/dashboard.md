@@ -17,7 +17,7 @@ All existing supported measures remain available through the expandable metric s
 - `GET /api/v1/newspaper?include_sources=false` retains the old response shape and adds `story`, `comparison`, `charts` and `attention_groups` to each edition. The opt-out avoids sending full metric evidence lists to the dashboard; the default retains the previous API contract.
 - `GET /api/v1/sprints` lists recorded, dated sprint identifiers. Existing sprint responses add a `charts` array.
 - `GET /api/v1/evidence` pages metric, chart-point and attention evidence. It accepts `page_size` 10, 25 or 50 and returns a stable source order, total count, human-readable record label and calculation summary where supported.
-- `GET /api/v1/newspaper/export` accepts optional `edition` and `sprint_id` and includes selected weekly, whole-sprint and latest-snapshot summaries in HTML.
+- Export Preview uses the same role, date, edition, and sprint data as the newspaper. The browser saves this layout as PDF.
 
 All endpoints use the existing cookie session and `scoped_team` authorization. Source lookup still applies record-level scope checks. Connections remain read-only.
 

@@ -45,7 +45,9 @@ export function cleanStory(text) {
   const value = String(text || '')
   const overdue = value.match(/^Open item past target (\d{4}-\d{2}-\d{2}): (.*)$/i)
   if (overdue) return `${overdue[2]} — target ${formatDate(overdue[1], { day: 'numeric', month: 'short' })}`
-  return value.replace(/^(Completed:|Merged PR #|Target )\s*/i, (match) => match.startsWith('Merged') ? 'PR #' : '')
+  const target = value.match(/^Target (\d{4}-\d{2}-\d{2}): (.*)$/i)
+  if (target) return `${formatDate(target[1], { day: 'numeric', month: 'short' })} · ${target[2]}`
+  return value.replace(/^Completed:\s*/i, '').replace(/^Merged PR #/i, 'PR #')
 }
 
 export const roleNames = { CXO: 'CXO', PM: 'Product Manager', DEVOPS: 'DevOps', SM: 'Scrum Master', TEAM: 'Agile Team' }
