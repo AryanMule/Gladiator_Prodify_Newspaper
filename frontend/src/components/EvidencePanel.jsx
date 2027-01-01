@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { api } from '../api'
 import { formatMetric, formatNumber, formatRange } from '../format'
 import { metricInfo } from '../config/dashboard'
@@ -40,8 +41,25 @@ export default function EvidencePanel({ metric, section, startDate, endDate, spr
   const total = canPage ? data?.total || 0 : localRefs.length
   const pages = Math.max(1, Math.ceil(total / pageSize))
   const goPage = next => { setSelected(null); setPage(next) }
-  return <div className="drawer-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}><section className="evidence-drawer" role="dialog" aria-modal="true" aria-label={`Evidence for ${metric.name}`}><div className="drawer-head"><div><p className="eyebrow">Source evidence</p><h2>{metric.name}</h2><p>{period}{period && scope ? ' · ' : ''}{scope}</p></div><button onClick={onClose} aria-label="Close evidence">×</button></div>
+  return <motion.div
+    className="drawer-backdrop"
+    role="presentation"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+    onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}
+  ><motion.section
+    className="evidence-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label={`Evidence for ${metric.name}`}
+    initial={{ x: '100%' }}
+    animate={{ x: 0 }}
+    exit={{ x: '100%' }}
+    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+  ><div className="drawer-head"><div><p className="eyebrow">Source evidence</p><h2>{metric.name}</h2><p>{period}{period && scope ? ' · ' : ''}{scope}</p></div><button onClick={onClose} aria-label="Close evidence">×</button></div>
     {selected ? <div className="drawer-body"><button className="subtle-button" onClick={() => setSelected(null)}>← Back to evidence</button><h3 className="mt-heading">Source record</h3>{selected.error && <p role="alert" className="error-box">{selected.error}</p>}{!selected.record && !selected.error && <p role="status">Loading record…</p>}{selected.record && <dl className="record-grid">{Object.entries(selected.record).map(([key, value]) => <div key={key}><dt>{key.replaceAll('_', ' ')}</dt><dd>{value == null ? '—' : String(value)}</dd></div>)}</dl>}</div> : <><div className="drawer-tabs" role="tablist"><button role="tab" aria-selected={tab === 'calculation'} onClick={() => setTab('calculation')}>How it is calculated</button><button role="tab" aria-selected={tab === 'technical'} onClick={() => setTab('technical')}>Technical details</button></div><div className="drawer-body"><div className="drawer-value"><strong>{metric.value == null ? 'Record' : formatMetric(metric)}</strong><span>{metric.name}</span></div>{tab === 'calculation' ? <div className="drawer-copy"><h3>What this means</h3><p>{info.definition}</p><h3>Calculation</h3><p>{metric.detail || info.method}</p><p><b>Scope:</b> {scope || 'Authorized reporting scope'}{period ? ` · ${period}` : ''}</p>{data?.calculation && <><p><b>Eligible records:</b> {formatNumber(data.calculation.eligible_count)}</p>{data.calculation.sum != null && <p><b>Sum of eligible values:</b> {formatNumber(data.calculation.sum)}{metric.unit === '%' ? ' percentage points' : metric.unit ? ` ${metric.unit}` : ''}{['pr_cycle', 'pr_rework', 'pr_size', 'pr_pickup', 'pr_review'].includes(metric.id) && ` ÷ ${data.calculation.eligible_count} eligible records`}</p>}{data.calculation.numerator != null && <p><b>Numerator / denominator:</b> {formatNumber(data.calculation.numerator)} / {formatNumber(data.calculation.denominator)}{data.calculation.denominator ? ' × 100' : ' (no valid denominator)'}</p>}{data.calculation.excluded_count > 0 && <p><b>Excluded missing values:</b> {data.calculation.excluded_count}</p>}</>}{metric.coverage && <p>{metric.coverage}</p>}</div> : <div className="drawer-copy"><h3>Technical details</h3><dl className="technical-list"><dt>Source field</dt><dd>{metric.source || 'See contributing records'}</dd><dt>Aggregation</dt><dd>{info.method}</dd><dt>Measure type</dt><dd>{metric.kind || 'Recorded'}</dd><dt>Status</dt><dd>{metric.status || 'Available'}</dd></dl></div>}
       <div className="evidence-table-head"><h3>Contributing records</h3><label>Rows per page <select value={pageSize} onChange={event => { setPageSize(Number(event.target.value)); setPage(1) }}>{[10, 25, 50].map(n => <option key={n}>{n}</option>)}</select></label></div>{loading && <p role="status">Loading evidence…</p>}{error && <p role="alert" className="error-box">{error}</p>}{!loading && !error && (refs.length ? <div className="evidence-rows">{refs.map(ref => <button key={ref.id} onClick={() => setSelected(ref)}><span><strong>{ref.label || ref.record}</strong><small>{ref.contribution != null ? `Contribution: ${formatNumber(ref.contribution)} · ` : ''}{tab === 'technical' ? `${ref.file} · ${ref.record}` : 'Select to inspect source'}</small></span><b aria-hidden="true">›</b></button>)}</div> : <p className="empty-chart">No source records are available.</p>)}<div className="pagination"><span>Showing {total ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, total)} of {total}</span><div><button disabled={page <= 1} onClick={() => goPage(page - 1)}>Previous</button>{Array.from({ length: Math.min(5, pages) }, (_, i) => Math.max(1, Math.min(pages - 4, page - 2)) + i).map(n => <button key={n} aria-current={page === n ? 'page' : undefined} onClick={() => goPage(n)}>{n}</button>)}<button disabled={page >= pages} onClick={() => goPage(page + 1)}>Next</button></div></div></div></>}
-  </section></div>
+  </motion.section></motion.div>
 }
