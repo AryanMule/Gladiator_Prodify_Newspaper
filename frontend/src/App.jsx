@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { api, queryFor } from './api'
 import Shell from './components/Shell'
 import EvidencePanel from './components/EvidencePanel'
@@ -7,6 +9,8 @@ import NewspaperPage from './pages/NewspaperPage'
 import DataStatusPage from './pages/DataStatusPage'
 import ExportPreviewPage from './pages/ExportPreviewPage'
 import { roleDashboardConfig } from './config/dashboard'
+
+const CURTAIN_EASE = [0.22, 1, 0.36, 1]
 
 function withoutSources(query) {
   return `${query}${query ? '&' : '?'}include_sources=false`
@@ -18,10 +22,37 @@ function defaultSprint(sprints, asOf) {
     ?? sprints[0]
 }
 
+function PageTransition({ children }) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
+  return <>
+    {children}
+    <motion.div
+      className="route-slide-in"
+      initial={{ scaleY: 0 }}
+      animate={{ scaleY: 0 }}
+      exit={{ scaleY: 1 }}
+      transition={{ duration: 0.68, ease: CURTAIN_EASE }}
+      aria-hidden="true"
+    />
+    <motion.div
+      className="route-slide-out"
+      initial={{ scaleY: 1 }}
+      animate={{ scaleY: 0 }}
+      exit={{ scaleY: 0 }}
+      transition={{ duration: 0.68, ease: CURTAIN_EASE }}
+      aria-hidden="true"
+    />
+  </>
+}
+
 export default function App() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [booting, setBooting] = useState(true)
   const [user, setUser] = useState(null)
-  const [page, setPage] = useState('newspaper')
   const [teamOptions, setTeamOptions] = useState([])
   const [teamId, setTeamId] = useState(null)
   const [asOf, setAsOf] = useState('')
@@ -42,9 +73,11 @@ export default function App() {
   const [dataError, setDataError] = useState('')
   const [sprintError, setSprintError] = useState('')
   const [statusError, setStatusError] = useState('')
+  const [paperSpin, setPaperSpin] = useState('idle') // 'idle' | 'waiting' | 'running'
 
   const authExpired = useCallback(() => {
     setUser(null)
+    setPaperSpin('idle')
     setPaper(null)
     setSprint(null)
     setSprints([])
@@ -72,10 +105,6 @@ export default function App() {
   useEffect(() => {
     document.title = user ? roleDashboardConfig[user.role].title : 'Prodify Newspaper'
   }, [user])
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [page])
 
   useEffect(() => {
     if (user?.role !== 'SM') return
@@ -136,7 +165,7 @@ export default function App() {
   }, [user, sprintId, teamId, authExpired])
 
   useEffect(() => {
-    if (!user || page !== 'status') return
+    if (!user || location.pathname !== '/status') return
     let active = true
     setStatusLoading(true)
     setStatusError('')
@@ -146,18 +175,21 @@ export default function App() {
       else setStatusError(err.message)
     }).finally(() => { if (active) setStatusLoading(false) })
     return () => { active = false }
-  }, [user, page, authExpired])
+  }, [user, location.pathname, authExpired])
 
   async function login(username, password) {
     setLoginLoading(true)
     setLoginError('')
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     try {
       const account = await api('/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) })
+      if (!prefersReduced) setPaperSpin('waiting')
       setUser(account)
-      setPage('newspaper')
+      navigate('/', { replace: true })
       setAsOf('')
       setSelectedEdition('current')
       setCompareOpen(false)
+      window.scrollTo({ top: 0, behavior: 'instant' })
     } catch (err) {
       setLoginError(err.message)
     } finally {
@@ -170,21 +202,48 @@ export default function App() {
       await api('/auth/logout', { method: 'POST' })
       authExpired()
       setLoginError('')
+      navigate('/', { replace: true })
     } catch (err) {
       if (err.status === 401) authExpired()
       else setDataError(err.message)
     }
   }
 
+  const sameTeam = report => !user || user.role !== 'SM' || report?.team_id === teamId
+  const activePaper = user && paper && sameTeam(paper) && paper.as_of === (asOf || paper.data_as_of) ? paper : null
+  const activeSprint = user && sprint?.sprint_id === sprintId && sameTeam(sprint) ? sprint : null
+  const reportError = dataError || sprintError
+
+  useEffect(() => {
+    document.body.classList.toggle('paper-spin-lock', paperSpin !== 'idle')
+    return () => document.body.classList.remove('paper-spin-lock')
+  }, [paperSpin])
+
+  useEffect(() => {
+    if (paperSpin !== 'waiting') return
+    if (reportError || location.pathname !== '/') {
+      setPaperSpin('idle')
+      return
+    }
+    if (activePaper && !dataLoading && !sprintLoading) {
+      const frame = requestAnimationFrame(() => setPaperSpin('running'))
+      return () => cancelAnimationFrame(frame)
+    }
+    const safety = window.setTimeout(() => setPaperSpin('idle'), 4500)
+    return () => window.clearTimeout(safety)
+  }, [paperSpin, activePaper, dataLoading, sprintLoading, reportError, location.pathname])
+
+  useEffect(() => {
+    if (paperSpin !== 'running') return
+    const timer = window.setTimeout(() => setPaperSpin('idle'), 2150)
+    return () => window.clearTimeout(timer)
+  }, [paperSpin])
+
   if (booting) return <div className="boot-screen">Loading Prodify…</div>
   if (!user) return <LoginPage onLogin={login} error={loginError} loading={loginLoading} />
 
   const teamName = user.role === 'SM' ? teamOptions.find(team => team.team_id === teamId)?.name : user.team_name
   const scope = teamName || (user.role === 'SM' ? 'Select a team' : 'All teams')
-  const sameTeam = report => user.role !== 'SM' || report?.team_id === teamId
-  const activePaper = paper && sameTeam(paper) && paper.as_of === (asOf || paper.data_as_of) ? paper : null
-  const activeSprint = sprint?.sprint_id === sprintId && sameTeam(sprint) ? sprint : null
-  const reportError = dataError || sprintError
   const issueLoading = !reportError && (dataLoading || !activePaper || sprintLoading || (sprintId != null && !activeSprint))
   const reportProps = {
     user, scope, paper: activePaper, sprint: activeSprint, snapshots: sameTeam(snapshots) ? snapshots : null,
@@ -192,10 +251,49 @@ export default function App() {
     setSelectedEdition, compareOpen, setCompareOpen, loading: issueLoading, error: reportError,
   }
 
-  return <Shell page={page} setPage={setPage} user={user} scope={scope} onLogout={logout}>
-    {page === 'newspaper' && <NewspaperPage {...reportProps} selectedEdition={selectedEdition} onEvidence={setEvidence} />}
-    {page === 'status' && <DataStatusPage status={status} loading={statusLoading} error={statusError} />}
-    {page === 'export' && <ExportPreviewPage {...reportProps} edition={selectedEdition} />}
-    {evidence && <EvidencePanel {...evidence} teamId={user.role === 'SM' ? teamId : null} onClose={() => setEvidence(null)} />}
-  </Shell>
+  const content = (
+    <Shell user={user} scope={scope} onLogout={logout}>
+      <AnimatePresence mode="wait" initial={false}>
+        <Routes location={location} key={location.pathname}>
+          <Route
+            path="/"
+            element={<PageTransition><NewspaperPage {...reportProps} selectedEdition={selectedEdition} onEvidence={setEvidence} /></PageTransition>}
+          />
+          <Route
+            path="/status"
+            element={<PageTransition><DataStatusPage status={status} loading={statusLoading} error={statusError} /></PageTransition>}
+          />
+          <Route
+            path="/export"
+            element={<PageTransition><ExportPreviewPage {...reportProps} edition={selectedEdition} /></PageTransition>}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AnimatePresence>
+      <AnimatePresence>
+        {evidence && <EvidencePanel key="evidence-drawer" {...evidence} teamId={user.role === 'SM' ? teamId : null} onClose={() => setEvidence(null)} />}
+      </AnimatePresence>
+    </Shell>
+  )
+
+  return <MotionConfig reducedMotion="user">
+    <div className={paperSpin === 'idle' ? undefined : 'paper-spin-stage'}>
+      <div
+        className={
+          paperSpin === 'running'
+            ? 'paper-spin-sheet is-running'
+            : paperSpin === 'waiting'
+              ? 'paper-spin-sheet is-waiting'
+              : undefined
+        }
+        onAnimationEnd={event => {
+          if (event.target === event.currentTarget && paperSpin === 'running') {
+            setPaperSpin('idle')
+          }
+        }}
+      >
+        {content}
+      </div>
+    </div>
+  </MotionConfig>
 }

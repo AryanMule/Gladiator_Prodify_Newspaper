@@ -1,17 +1,68 @@
 import { formatDate, formatNumber } from '../format'
 
 export default function DataStatusPage({ status, loading, error }) {
-  return <>
-    <p className="text-xs font-semibold uppercase text-[#475468]">Workspace / Data</p>
-    <h1 className="mt-2 text-3xl font-semibold">Data status</h1>
-    <p className="mt-2 text-sm text-[#475468]">Latest successful extract and the files used to build this newspaper.</p>
-    {loading && <p className="mt-6 text-sm text-[#475468]">Loading data status…</p>}
-    {error && <p role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-    {status && <div className="mt-6 space-y-5">
-      <div className="grid gap-3 sm:grid-cols-3"><div className="status-card"><span>Load status</span><strong className="capitalize text-emerald-700">{status.load?.status || '—'}</strong></div><div className="status-card"><span>Data as of</span><strong>{formatDate(status.load?.as_of_date)}</strong></div><div className="status-card"><span>Source files</span><strong>{status.sources?.length || 0}</strong></div></div>
-      <section className="rounded-lg border border-[#ccd6e2] bg-white p-5"><h2 className="text-xl font-semibold">Latest record dates</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{Object.entries(status.latest_record_dates || {}).map(([name, date]) => <div key={name} className="rounded-lg bg-[#f1f5fb] p-3"><p className="text-sm capitalize text-[#475468]">{name.replaceAll('_', ' ')}</p><p className="mt-1 font-semibold">{formatDate(date)}</p></div>)}</div></section>
-      <section className="rounded-lg border border-[#ccd6e2] bg-white p-5"><h2 className="text-xl font-semibold">Source files</h2><p className="mt-1 text-sm text-[#475468]">Hashes identify the exact files in this load.</p><div className="mt-4 overflow-x-auto"><table className="w-full min-w-[520px] text-left text-sm"><thead><tr className="border-b border-[#ccd6e2] text-[#475468]"><th className="py-3 pr-4">File</th><th className="py-3">SHA-256</th></tr></thead><tbody>{status.sources?.map(source => <tr key={source.file_name} className="border-b border-[#eef0f6]"><td className="py-3 pr-4 font-semibold">{source.file_name}</td><td className="break-all py-3 font-mono text-xs text-[#475468]">{source.sha256}</td></tr>)}</tbody></table></div></section>
-      <section className="rounded-lg border border-[#ccd6e2] bg-white p-5"><h2 className="text-xl font-semibold">ETL issue counts</h2><div className="mt-4 flex flex-wrap gap-3">{Object.entries(status.issue_counts || {}).map(([severity, count]) => <div key={severity} className="rounded-lg bg-[#f1f5fb] px-4 py-3 text-sm"><span className="capitalize text-[#475468]">{severity}</span><strong className="ml-3 text-lg">{formatNumber(count)}</strong></div>)}</div></section>
+  return <div className="status-page">
+    <header className="status-header">
+      <p className="eyebrow">Workspace / Data ledger</p>
+      <h1 className="status-title">Data status</h1>
+      <p className="status-subtitle">Latest successful extract and the source files used to compose this newspaper.</p>
+    </header>
+    {loading && <p className="loading-box">Loading data status…</p>}
+    {error && <p role="alert" className="error-box">{error}</p>}
+    {status && <div className="status-sections">
+      <div className="status-grid-top">
+        <div className="status-card"><span>Load status</span><strong className="status-ok">{status.load?.status || '—'}</strong></div>
+        <div className="status-card"><span>Data as of</span><strong>{formatDate(status.load?.as_of_date)}</strong></div>
+        <div className="status-card"><span>Source files</span><strong>{status.sources?.length || 0}</strong></div>
+      </div>
+
+      <section className="status-panel">
+        <header className="status-panel-head">
+          <p className="eyebrow">Freshness</p>
+          <h2>Latest record dates</h2>
+        </header>
+        <div className="status-dates-grid">
+          {Object.entries(status.latest_record_dates || {}).map(([name, date]) =>
+            <div key={name} className="status-date-cell">
+              <p>{name.replaceAll('_', ' ')}</p>
+              <strong>{formatDate(date)}</strong>
+            </div>)}
+        </div>
+      </section>
+
+      <section className="status-panel">
+        <header className="status-panel-head">
+          <p className="eyebrow">Provenance</p>
+          <h2>Source files</h2>
+          <p className="status-panel-note">SHA-256 hashes identify the exact files in this load.</p>
+        </header>
+        <div className="comparison-table-wrap">
+          <table className="comparison-table">
+            <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+            <tbody>
+              {status.sources?.map(source =>
+                <tr key={source.file_name}>
+                  <td className="status-file-name">{source.file_name}</td>
+                  <td className="status-hash">{source.sha256}</td>
+                </tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="status-panel">
+        <header className="status-panel-head">
+          <p className="eyebrow">Validation</p>
+          <h2>ETL issue counts</h2>
+        </header>
+        <div className="status-issues">
+          {Object.entries(status.issue_counts || {}).map(([severity, count]) =>
+            <div key={severity} className="status-issue-chip">
+              <span>{severity}</span>
+              <strong>{formatNumber(count)}</strong>
+            </div>)}
+        </div>
+      </section>
     </div>}
-  </>
+  </div>
 }
