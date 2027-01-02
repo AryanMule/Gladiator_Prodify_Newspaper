@@ -50,7 +50,6 @@ SPRINT = {
     "CXO": (("committed_points", "Committed story points"),
             ("completed_points", "Sprint-reported completed points"),
             ("achievement", "Commitment achievement")),
-    # "PM": (("committed_points", "Planned sprint points"),),
     "PM": (("committed_points", "Planned sprint points"),
        ("completed_points", "Sprint-reported completed points"),
        ("achievement", "Commitment achievement")),
